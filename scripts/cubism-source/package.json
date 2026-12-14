@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "node export.mjs",
+    "build:siyeon": "node export.mjs && node vectorize.mjs && node outfits.mjs",
+    "build:outfits": "node outfits.mjs",
+    "verify:outfits": "node verify-outfits.mjs",
     "verify": "node verify.mjs",
     "build:haerin": "node haerin.mjs",
     "verify:haerin": "node verify-haerin.mjs"

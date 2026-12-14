@@ -12,7 +12,11 @@
     "history-idle",
     "history-blush",
     "english-idle",
-    "english-blush"
+    "english-blush",
+    "casual-idle",
+    "casual-blush",
+    "aerobics-idle",
+    "aerobics-blush"
   ],
   "parameters": [
     {
@@ -66,12 +70,12 @@
     {
       "id": "ParamPose",
       "min": 0.0,
-      "max": 11.0,
+      "max": 15.0,
       "default": 0.0
     }
   ],
-  "meshes": 49,
-  "rotationDeformers": 7,
+  "meshes": 67,
+  "rotationDeformers": 11,
   "textureSizes": [
     [
       4096,
@@ -79,13 +83,13 @@
     ]
   ],
   "cmo3WithinOnePixel": [
-    49,
-    49
+    67,
+    67
   ],
   "cmo3MaxVertexErrorPx": 0.0,
   "moc3MaxVertexErrorPx": 0.0,
   "maxRelativePremultipliedTextureError": 3.6713897290430855e-9,
-  "expressions": 12,
+  "expressions": 16,
   "motions": 8,
   "validatedMotionSamples": 5656,
   "reader": "Ayatsuri2D 8e2f6b12c3c6225f16f3dc6d6d40d7e59c490c25",

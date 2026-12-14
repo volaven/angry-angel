@@ -1,10 +1,10 @@
 // Registered alpha regions of the base art; crop coordinates are in 1024x1536 pixels.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createCanvas, ImageData, Path2D, loadImage } from '@napi-rs/canvas';
 import sharp from 'sharp';
-import { vectorizeRaw, ColorMode, Hierarchical, PathSimplifyMode } from '@neplex/vectorizer';
+import { tracePart } from './trace.mjs';
 import { readPsd, writePsdBuffer } from 'ag-psd';
 import { project, width, height, sha256 } from './common.mjs';
 
@@ -16,6 +16,10 @@ for(const path of [svg,psd,runtime,qa,preview]) mkdirSync(path,{recursive:true})
 const poses=['idle','question','sigh','contempt','ignore','correct','encourage','blush'];
 const base=await loadImage(join(art,'base.png'));
 assert.deepEqual([base.width,base.height],[width,height]);
+// The jacket, study guide, shorts and socks share the registered torso rig.
+// Keep the original face, pencil hand and ponytail aligned to their own pivots.
+const kit=await loadImage(join(art,'exam-kit.png'));
+assert.deepEqual([kit.width,kit.height],[width,height]);
 const forms={
   // The root of the tail extends under the tie to keep the joint closed as it swings.
   default_Tail: [[480,0,430,455], 'M480 0 H910 V455 H665 L600 280 L578 210 C605 149 573 70 509 65 L492 63 Z'],
@@ -25,44 +29,21 @@ const forms={
   Head: [[356,26,247,291], 'M356 26 L487 26 L503 40 C524 34 569 41 587 92 L597 150 L585 199 L588 275 L555 292 L526 317 L546 264 L549 236 L540 234 L521 250 Q504 265 468 276 Q461 276 453 266 L445 259 L417 233 L414 268 L420 299 L421 315 L391 289 L356 248 Z'],
 };
 const stage = {canvas:[512,768],files:{},poses:{}};
-const settings={colorMode:ColorMode.Color,hierarchical:Hierarchical.Stacked,mode:PathSimplifyMode.Spline,
-  cornerThreshold:60,spliceThreshold:45,lengthThreshold:4,maxIterations:5,pathPrecision:1,
-  keyingThreshold:0,filterSpeckle:2,colorPrecision:7,layerDifference:11};
 const registered = {};
 function region(kind) {
   const [[x,y,w,h],path]=forms[kind], canvas=createCanvas(w,h), ctx=canvas.getContext('2d');
-  ctx.translate(-x,-y);ctx.clip(new Path2D(path));ctx.drawImage(base,0,0);
+  ctx.translate(-x,-y);ctx.clip(new Path2D(path));ctx.drawImage(kind==='default_Body'?kit:base,0,0);
   return {canvas,x,y};
 }
 let lid=1;
 async function part(name, {canvas,x,y}, hidden=false){
   const {width:w,height:h}=canvas;
   const body=name.endsWith('_Body'), eye=name.includes('_Lid'), head=name.endsWith('_Head');
-  const source=canvas.getContext('2d').getImageData(0,0,w,h).data;
-  const scale=body?1:eye?2:head?1.6:1.2;
-  const opts={...settings,...(body?{layerDifference:16,filterSpeckle:4,colorPrecision:6}:{}),...(eye?{filterSpeckle:1}:{})};
-  const hash=sha256(Buffer.concat([Buffer.from(source),Buffer.from(JSON.stringify([w,h,scale,opts]))]));
-  const cache=join(qa,hash+'.svg');
-  let text;
-  if(existsSync(cache)) text=readFileSync(cache,'utf8');
-  else{
-    const {data:raw,info}=await sharp(Buffer.from(source),{raw:{width:w,height:h,channels:4}})
-      .resize(Math.round(w*scale),Math.round(h*scale),{fit:'fill'}).raw().toBuffer({resolveWithObject:true});
-    for(let a=3;a<raw.length;a+=4)raw[a]=raw[a]<105?0:255;
-    const trace=await vectorizeRaw(raw,{width:info.width,height:info.height},opts);
-    const paths=trace.match(/<path d="[^"]+"[^>]*\/>/g);
-    assert(paths?.length>0,name);
-    text='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+info.width+' '+info.height+
-      '" preserveAspectRatio="none"><g id="PART">\n'+paths.join('\n')+'\n</g></svg>\n';
-    writeFileSync(cache,text);
-  }
-  text=text.replace('id="PART"','id="'+name+'"');
-  const buf=Buffer.from(text);writeFileSync(join(svg,name+'.svg'),buf);
-  const rendered=await sharp(buf,{density:144}).resize(w,h,{fit:'fill'}).ensureAlpha().raw().toBuffer();
-  const texture=await sharp(rendered,{raw:{width:w,height:h,channels:4}}).webp({quality:96,alphaQuality:100,smartSubsample:true}).toBuffer();
-  writeFileSync(join(runtime,name+'.webp'),texture);
-  stage.files[name]={paths:text.match(/<path /g).length,source:eye?'assets/haerin/art/expressions.png':'assets/haerin/art/base.png',
-    svgSha256:sha256(buf),textureSha256:sha256(texture)};
+  // Trace fine Korean strokes at double resolution to preserve the workbook title.
+  const scale=body||eye?2:head?1.6:1.2;
+  const {rendered,stats}=await tracePart(name,canvas,{qa,svg,runtime,scale,detail:body});
+  stage.files[name]={paths:stats.paths,source:'assets/haerin/art/'+(body?'exam-kit.png':eye?'expressions.png':'base.png'),
+    svgSha256:stats.svgSha256,textureSha256:stats.textureSha256};
   if(head && name!=='idle_Head')stage.files[name].expressionSource='assets/haerin/art/expressions.png';
   const imageData=new ImageData(new Uint8ClampedArray(rendered),w,h);
   const tile=createCanvas(w,h);tile.getContext('2d').putImageData(imageData,0,0);

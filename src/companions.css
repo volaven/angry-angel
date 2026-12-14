@@ -16,14 +16,26 @@
 body[data-screen=wardrobe] #app .companions {
   grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.4vw,24px);
 }
+body[data-screen=wardrobe] #app .companions.affinity-outfits {
+  grid-template-columns:repeat(2,minmax(0,1fr));width:66%;align-self:center;
+}
+.wardrobe-affinity {margin-left:auto;font-size:var(--secondary-font);font-weight:500;color:#e3cfaa;word-break:keep-all}
 #app .companions .outfit {display:flex;flex-flow:column;align-items:center;justify-content:center;gap:4px;min-height:0;padding-bottom:20px}
 #app .companions .outfit[aria-pressed=true] {
   --button-art:var(--skin-primary);color:#fff6df;background:#7d2540;
 }
 #app .companions .outfit[aria-pressed=true] :is(small,.card-status,b) {color:#fff6df}
 #app .companions .outfit :is(.card-status,small) {font-size:clamp(16px,1.65vw,22px);line-height:1.25}
+#app .companions .outfit small {word-break:keep-all;text-wrap:balance}
 #app .companions .outfit .outfit-art {flex:1;min-height:0;height:auto;width:100%;position:relative}
 #app .companions .outfit img {position:absolute;inset:0;max-height:100%;object-fit:contain}
+.wardrobe-footer {display:flex;align-items:center;justify-content:space-between;gap:18px}
+.wardrobe-footer p {margin:0;font-size:var(--secondary-font);line-height:1.4;word-break:keep-all;text-wrap:balance}
+.wardrobe-footer .pager {gap:clamp(8px,1.5vw,24px)}
+@media (max-width:840px){
+  #app .companions:not(.affinity-outfits) .outfit small {display:grid;align-items:center;min-height:2.5em}
+  .wardrobe-footer .pager button {padding-inline:14px}
+}
 @media (max-height:600px){
   .entry-copy {gap:clamp(6px,calc(9dvh - 25px),13px)}
   .entry-copy .hero-title {font-size:clamp(32px,min(4.8vw,11.6dvh),60px)}

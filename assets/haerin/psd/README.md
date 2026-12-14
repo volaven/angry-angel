@@ -16,6 +16,6 @@ npm --prefix scripts/cubism-source run build:haerin
 npm --prefix scripts/cubism-source run verify:haerin
 ```
 
-원본 두 장에서 파츠별 좌표를 지정하고 얼굴을 눈과 코 기준으로 맞추는 코드는 `scripts/cubism-source/haerin.mjs`에 있다. 이 과정은 PSD와 SVG, 앱용 WebP를 갱신한다. Cubism 모델과 아틀라스는 그 다음 단계에서 다시 내보낸다. 한 장의 원화에서 분리해 가려진 면이 적으므로 고개와 팔을 크게 움직일 때는 접합부를 확인해야 한다.
+원본 세 장(기존 전신, 수험서와 반바지 전신, 표정 시트)에서 파츠별 좌표를 지정하고 얼굴을 눈과 코 기준으로 맞추는 코드는 `scripts/cubism-source/haerin.mjs`에 있다. 이 과정은 PSD와 SVG, 앱용 WebP를 갱신한다. Cubism 모델과 아틀라스는 그 다음 단계에서 다시 내보낸다. 한 장의 원화에서 분리해 가려진 면이 적으므로 고개와 팔을 크게 움직일 때는 접합부를 확인해야 한다.
 
 검사 코드는 두 PSD 판독기의 RGBA 해시, 기본 표시 상태, SVG 및 WebP 25쌍의 해시와 크기, 전신 8장을 확인한다. 재생성 후 `scripts/cubism-source/_qa/haerin-review.png`에서 눈을 뜬 모습과 감은 모습을 대조할 수 있다.

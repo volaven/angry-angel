@@ -18,8 +18,8 @@ node scripts/cubism-export/verify-haerin.mjs
 
 [시연의 모델 폴더](../../assets/siyeon-live2d/cubism/)에 있는 파일은 같은 리그를 공유합니다.
 
-- `Siyeon.cmo3`에 49개 아트메시와 회전 디포머 계층, 파라미터별 키폼을 기록했습니다.
-- `Siyeon.model3.json`은 `Siyeon.moc3`, 4096×4096 PNG 아틀라스, 표정 12개, 동작 8개를 참조합니다. 재생용 파일을 옮길 때는 상대 경로를 유지하세요.
+- `Siyeon.cmo3`에 아트메시 67개, 회전 디포머 11개, 파라미터별 키폼을 기록했습니다.
+- `Siyeon.model3.json`은 `Siyeon.moc3`, 4096×4096 PNG 아틀라스, 표정 16개, 동작 8개를 참조합니다. 재생용 파일을 옮길 때는 상대 경로를 유지하세요.
 - [벡터 원본](../../assets/siyeon-live2d/svg/)에서 출력한 [레이어 PSD](../../assets/siyeon-live2d/psd/Siyeon_vector.psd)로 편집용 모델을 만듭니다. 메시 위에 입히는 텍스처는 픽셀 이미지입니다. 선이나 색을 고칠 때는 SVG 원본을 사용하세요.
 
 ## 움직임 조정
@@ -28,16 +28,18 @@ node scripts/cubism-export/verify-haerin.mjs
 
 | 파라미터 | 범위 | 동작 |
 | --- | --- | --- |
-| ParamPose | 0~11 정수 | 자세와 의상을 함께 선택 |
-| ParamAngleZ | ±30도 | 목에서 시계 방향으로 기울임 |
-| ParamAngleY | ±30 | 양수일 때 고개를 들어 올림 |
+| ParamPose | 0~15 정수 | 자세와 의상을 함께 선택 |
+| ParamAngleZ | ±30도 | 목을 좌우로 기울임. 일상복과 에어로빅복은 최대 ±4도 |
+| ParamAngleY | ±30 | 양수일 때 고개를 들어 올림. 원본 기준 최대 12px, 일상복과 에어로빅복은 최대 4.8px |
 | ParamBodyAngleZ | ±10도 | 몸통과 모든 자식 축을 함께 회전 |
-| ParamArm | ±1 | 어깨를 중심으로 팔을 최대 ±12도 회전 |
+| ParamArm | ±1 | 어깨를 중심으로 팔을 최대 ±12도 회전. 일상복과 에어로빅복은 최대 ±3도 |
 | ParamBreath | 0~1 | 들숨에 따라 상체를 최대 5px 높임 |
 | ParamHairFront | ±1 | 머리카락 끝을 좌우로 최대 8px 움직임 |
 | ParamEyeLOpen, ParamEyeROpen | 0~1 | 인물 기준 좌우 눈을 독립적으로 감고 뜸 |
 
 한숨 자세는 처음부터 눈을 감은 원화입니다. 이 자세에는 눈꺼풀 레이어가 없습니다. `ParamPose`는 [목록](../../assets/siyeon-live2d/cubism/validation.json)의 순서대로 선택합니다. 표정 파일로 즉시 덮어써야 다른 자세가 중간에 비치지 않습니다. 자세와 동작은 별개입니다. 예를 들어 `blush.exp3.json`으로 자세를 설정하고 `blush.motion3.json`으로 동작을 재생합니다.
+
+기존 자세 번호 0~11은 그대로 유지합니다. 일상복은 `casual-idle`(12)과 `casual-blush`(13), 에어로빅복은 `aerobics-idle`(14)과 `aerobics-blush`(15)입니다. 각 의상은 몸통 레이어 하나를 공유하며, 두 자세에 각각 팔과 머리, 좌우 눈꺼풀 레이어가 있습니다. 목과 어깨의 회전축은 해당 의상의 `-idle` 자세에서 가져옵니다.
 
 ## 재현
 
@@ -59,6 +61,6 @@ cargo run --locked --manifest-path scripts/cubism-export/Cargo.toml
 
 ## 검증 범위
 
-CMO3를 다시 읽어 아틀라스를 구성한 후 MOC3를 출력합니다. 두 포맷 모두 Ayatsuri로 다시 읽어 12개 자세와 양쪽 눈, 개별 회전축 및 메시 변형의 최솟값과 최댓값을 검사합니다. UV 영역별로 PSD 원본과 아틀라스의 알파 및 색 성분을 비교하고 표정 번호와 동작 키의 시간, 파라미터 범위를 확인합니다. [자동 검증 결과](../../assets/siyeon-live2d/cubism/validation.json)에 최대 오차를 기록합니다.
+CMO3를 다시 읽어 아틀라스를 구성한 후 MOC3를 출력합니다. 두 포맷 모두 Ayatsuri로 다시 읽어 16개 자세와 양쪽 눈, 개별 회전축 및 메시 변형의 최솟값과 최댓값을 검사합니다. UV 영역별로 PSD 원본과 아틀라스의 알파 및 색 성분을 비교하고 표정 번호와 동작 키의 시간, 파라미터 범위를 확인합니다. [자동 검증 결과](../../assets/siyeon-live2d/cubism/validation.json)에 최대 오차를 기록합니다.
 
 공식 Live2D Cubism Editor와 Cubism Core에서 직접 연 파일의 결과는 검증하지 않았습니다. 제작에 사용한 공개 구현과 공식 도구 간 호환성은 별도 확인이 필요합니다.

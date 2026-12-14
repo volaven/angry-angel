@@ -4,9 +4,9 @@ use ayatsuri_import::{
     Cmo3Export, ExportVersion, from_cmo3, from_moc3, from_psd, to_cmo3, to_moc3,
 };
 use serde_json::{Value, json};
-use std::{env, error::Error, fs, path::Path};
+use std::{collections::HashMap, env, error::Error, fs, path::Path};
 
-const POSES: [&str; 12] = [
+const POSES: &[&str] = &[
     "idle",
     "question",
     "sigh",
@@ -19,8 +19,11 @@ const POSES: [&str; 12] = [
     "history-blush",
     "english-idle",
     "english-blush",
+    "casual-idle",
+    "casual-blush",
+    "aerobics-idle",
+    "aerobics-blush",
 ];
-const OUTFITS: [&str; 3] = ["default", "history", "english"];
 const PARAMS: [(&str, f32, f32, f32); 9] = [
     ("ParamAngleZ", -30., 30., 0.),
     ("ParamAngleY", -30., 30., 0.),
@@ -30,29 +33,41 @@ const PARAMS: [(&str, f32, f32, f32); 9] = [
     ("ParamEyeLOpen", 0., 1., 1.),
     ("ParamEyeROpen", 0., 1., 1.),
     ("ParamHairFront", -1., 1., 0.),
-    ("ParamPose", 0., 11., 0.),
+    ("ParamPose", 0., (POSES.len() - 1) as f32, 0.),
 ];
 struct Character {
     name: &'static str,
     folder: &'static str,
     poses: &'static [&'static str],
-    mesh_count: usize,
     shared_arm: bool,
     ponytail: bool,
 }
 impl Character {
+    // The idle pose of each costume supplies the pivots for all its expressions.
+    fn idle_poses(&self) -> impl Iterator<Item = &'static str> {
+        self.poses
+            .iter()
+            .copied()
+            .filter(|p| *p == "idle" || p.ends_with("-idle"))
+    }
+
+    fn mesh_count(&self) -> usize {
+        let outfits = self.idle_poses().count();
+        let heads = self.poses.len();
+        let arms = if self.shared_arm { outfits } else { heads };
+        let lids = 2 * self.poses.iter().filter(|&&p| p != "sigh").count();
+        outfits + heads + arms + lids + usize::from(self.ponytail)
+    }
+
     fn parameters(&self) -> [(&'static str, f32, f32, f32); 9] {
         let mut params = PARAMS;
         params[8].2 = (self.poses.len() - 1) as f32;
         params
     }
 }
-fn costume(p: &str) -> usize {
-    match p.split('-').next().unwrap() {
-        "history" => 1,
-        "english" => 2,
-        _ => 0,
-    }
+fn costume(pose: &str) -> &str {
+    pose.rsplit_once('-')
+        .map_or("default", |(outfit, _)| outfit)
 }
 
 fn axis(parameter: u32, keys: &[f32]) -> BindingAxis {
@@ -125,20 +140,32 @@ fn rig(m: &mut Model, names: &[String], anchors: &Value, actor: &Character) {
         vec![axis(2, &[-10., 0., 10.])],
         vec![[0., 0., -10.], [0., 0., 0.], [0., 0., 10.]],
     );
-    let mut joints = vec![];
+    let mut joints = HashMap::new();
     let mut tail = None;
-    let roll_keys: &[f32] = if actor.ponytail {
-        &[-30., -7., 0., 7., 30.]
-    } else {
-        &[-30., 0., 30.]
-    };
-    for (i, p) in ["idle", "history-idle", "english-idle"]
-        .iter()
-        .filter(|p| actor.poses.contains(p))
-        .enumerate()
-    {
+    for (i, p) in actor.idle_poses().enumerate() {
+        // Keep the folded forearm and the hair painted on the body aligned.
+        let folded_arm = matches!(costume(p), "casual" | "aerobics");
+        let limited_neck = folded_arm || actor.ponytail;
+        let arm_range = if folded_arm || actor.shared_arm {
+            3.
+        } else {
+            12.
+        };
+        let pitch_scale = if limited_neck { 0.16 } else { 0.4 };
+        let roll_keys: &[f32] = if limited_neck {
+            &[-30., -7., 0., 7., 30.]
+        } else {
+            &[-30., 0., 30.]
+        };
+        let neck_roll = |roll: f32| {
+            if limited_neck {
+                (roll * 4. / 7.).clamp(-4., 4.)
+            } else {
+                roll
+            }
+        };
         let anchor = |part: &str| {
-            let pair = &anchors["poses"][*p][part];
+            let pair = &anchors["poses"][p][part];
             [
                 pair[0].as_f64().unwrap() as f32 * 2.,
                 pair[1].as_f64().unwrap() as f32 * 2.,
@@ -153,16 +180,8 @@ fn rig(m: &mut Model, names: &[String], anchors: &Value, actor: &Character) {
                 for &roll in roll_keys {
                     head_keys.push([
                         (neck[0] - center[0]) / ppu,
-                        (neck[1]
-                            - center[1]
-                            - pitch * if actor.ponytail { 0.16 } else { 0.4 }
-                            - 5. * breath)
-                            / ppu,
-                        if actor.ponytail {
-                            (roll * 4. / 7.).clamp(-4., 4.)
-                        } else {
-                            roll
-                        },
+                        (neck[1] - center[1] - pitch * pitch_scale - 5. * breath) / ppu,
+                        neck_roll(roll),
                     ]);
                 }
             }
@@ -173,7 +192,7 @@ fn rig(m: &mut Model, names: &[String], anchors: &Value, actor: &Character) {
                         - center[1]
                         - 5. * breath * ((830. - shoulder[1]) / 360.).clamp(0., 1.))
                         / ppu,
-                    angle * if actor.shared_arm { 3. } else { 12. },
+                    angle * arm_range,
                 ]);
             }
         }
@@ -204,7 +223,7 @@ fn rig(m: &mut Model, names: &[String], anchors: &Value, actor: &Character) {
             let mut keys = vec![];
             for &roll in roll_keys {
                 for sway in [-1., 0., 1.] {
-                    keys.push([x, y, 6. * sway - 0.8 * (roll * 4. / 7.).clamp(-4., 4.)]);
+                    keys.push([x, y, 6. * sway - 0.8 * neck_roll(roll)]);
                 }
             }
             tail = Some((
@@ -218,19 +237,19 @@ fn rig(m: &mut Model, names: &[String], anchors: &Value, actor: &Character) {
                 pivot,
             ));
         }
-        joints.push(((head, neck), (arm, shoulder)));
+        joints.insert(costume(p), ((head, neck), (arm, shoulder)));
     }
 
     let poses = (0..actor.poses.len()).map(|i| i as f32).collect::<Vec<_>>();
     for (mesh, name) in m.art_meshes.iter_mut().zip(names) {
         let (pose, role) = name.rsplit_once('_').unwrap();
-        let outfit = costume(pose);
         let shared = role == "Body" || (role == "Arm" && actor.shared_arm) || role == "Tail";
-        if shared {
-            assert_eq!(OUTFITS[outfit], pose)
+        let outfit = if shared {
+            pose
         } else {
-            assert!(actor.poses.contains(&pose))
-        }
+            assert!(actor.poses.contains(&pose), "Unknown pose layer {name}");
+            costume(pose)
+        };
         let (head, arm) = joints[outfit];
         let ((joint, pivot), order, nx, ny, extra) = match role {
             "Tail" => (
@@ -354,17 +373,24 @@ fn sample(
 }
 
 fn validate(m: &Model, original: &Model, actor: &Character) -> f32 {
-    assert_eq!(m.art_meshes.len(), actor.mesh_count);
+    assert_eq!(m.art_meshes.len(), actor.mesh_count());
     assert_eq!(m.parameters.len(), 9);
-    assert_eq!(m.deformers.len(), if actor.ponytail { 4 } else { 7 });
+    assert_eq!(
+        m.deformers.len(),
+        1 + 2 * actor.idle_poses().count() + usize::from(actor.ponytail)
+    );
     let mut max_error = 0f32;
     for (pose, name) in actor.poses.iter().enumerate() {
         let base = sample(m, pose, 1., None);
         let mut required = vec![
-            format!("ArtMesh_{}_Body", OUTFITS[costume(name)]),
+            format!("ArtMesh_{}_Body", costume(name)),
             format!(
                 "ArtMesh_{}_Arm",
-                if actor.shared_arm { "default" } else { *name }
+                if actor.shared_arm {
+                    costume(name)
+                } else {
+                    *name
+                }
             )
             .replace('-', "_"),
             format!("ArtMesh_{name}_Head").replace('-', "_"),
@@ -519,7 +545,6 @@ fn main() -> Result<(), Box<dyn Error>> {
             name: "Haerin",
             folder: "haerin",
             poses: &POSES[..8],
-            mesh_count: 25,
             shared_arm: true,
             ponytail: true,
         }
@@ -527,8 +552,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         Character {
             name: "Siyeon",
             folder: "siyeon-live2d",
-            poses: &POSES,
-            mesh_count: 49,
+            poses: POSES,
             shared_arm: false,
             ponytail: false,
         }
@@ -549,7 +573,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     eprintln!("Importing {}", psd.display());
     let imported = from_psd(&fs::read(&psd)?)?;
     let mut model = imported.model;
-    assert_eq!(model.art_meshes.len(), actor.mesh_count);
+    let mesh_count = actor.mesh_count();
+    assert_eq!(model.art_meshes.len(), mesh_count);
     assert_eq!(imported.skipped, 0);
     rig(&mut model, &imported.mesh_names, &anchors, &actor);
     let binary = if verify {
@@ -582,7 +607,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     eprintln!("Re-reading CMO3 {} bytes", binary.len());
     let back = from_cmo3(&binary, name)?;
     eprintln!("Read back {:?}, offsets {:?}", back.within, back.off);
-    assert_eq!(back.within, (actor.mesh_count, actor.mesh_count));
+    assert_eq!(back.within, (mesh_count, mesh_count));
     let m = &back.imported.model;
     eprintln!(
         "Textures {}, canvas {:?}",

@@ -37,11 +37,17 @@ try {
   assert.ok(coverage>.05&&coverage<.75,pose+' unexpected alpha '+coverage);
   faces.add(await frame(p));
  }
- assert.equal(faces.size,12);
+ assert.equal(faces.size,16);
  result.modelPoses=faces.size;
  const pause=await frame(p);
  await p.waitForTimeout(300);assert.equal(await frame(p),pause);
  await p.click('#pause');await p.waitForTimeout(350);assert.notEqual(await frame(p),pause);
+ for (const pose of ['casual-idle','aerobics-idle','casual-blush','aerobics-blush']) {
+  await p.click('button[data-pose="'+pose+'"]');
+  await p.waitForSelector('.character-stage[data-pose="'+pose+'"][data-renderer="moc3"]');
+  await p.waitForTimeout(810);
+  await shot(p,pose);
+ }
  await p.click('button[data-pose="question"]');await p.waitForTimeout(1050);
  await shot(p,'joints-off');
  await p.click('#bones');await p.click('#zoom');
@@ -56,7 +62,7 @@ try {
   await p.waitForTimeout(220);
   faces.add(await frame(p));
  }
- assert.equal(faces.size,20);
+ assert.equal(faces.size,24);
  result.haerinPoses=faces.size-result.modelPoses;
  await p.click('button[data-pose="correct"]');await p.click('#zoom');await p.waitForTimeout(910);
  await shot(p,'haerin-grin');
@@ -82,6 +88,10 @@ try {
  await fallback.route('**/siyeon.wasm',route=>route.abort());
  await fallback.goto(preview);
  await waitFor(fallback,'layers');
+ for(const pose of ['casual-blush','aerobics-idle']){
+  await fallback.click('button[data-pose="'+pose+'"]');
+  await fallback.waitForSelector('.character-stage[data-pose="'+pose+'"][data-loading="false"][data-renderer="layers"]');
+ }
  await fallback.click('button[data-actor="haerin"]');
  await waitFor(fallback,'layers');
  const body=await frame(fallback);
@@ -114,13 +124,37 @@ try {
  await shot(game,'haerin-entry');
  await game.tap('[data-action="home"]');
  await game.tap('[data-action="wardrobe"]');
+ assert.equal(await game.locator('button.outfit:enabled').count(),4);
+ for (const [id,w,h] of [['casual',667,375],['aerobics',844,390]]) {
+  await screen(game,w,h);
+  await game.tap('[data-action="outfit:'+id+'"]');
+  await game.reload();
+  await game.waitForSelector('[data-action="outfit:'+id+'"][aria-pressed="true"]');
+  const outfit=await game.evaluate(k=>JSON.parse(localStorage.getItem(k)).character,STORAGE_KEY);
+  assert.equal(outfit.actor,'siyeon');
+  assert.equal(outfit.outfit,id);
+  assert.equal(outfit.affinity,0);
+  assert.ok(await game.locator('button.outfit img').evaluateAll(async imgs=>{
+   await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth>0);
+  }));
+  await shot(game,'outfits-'+id);
+  await game.tap('[data-action="back"]');
+  await game.tap('[data-action="back"]');
+  await game.waitForSelector('.character-stage[data-pose="'+id+'-idle"][data-renderer="moc3"]');
+  await game.waitForTimeout(850);
+  await shot(game,'entry-'+id);
+  await game.tap('[data-action="home"]');
+  await game.tap('[data-action="wardrobe"]');
+ }
+ await game.tap('[data-action="page:1"]');
  assert.equal(await game.locator('button.outfit:disabled').count(),2);
+ await game.tap('[data-action="page:0"]');
  await game.tap('[data-action="outfit:default"]');
  await game.tap('[data-action="companion:haerin"]');
  const choice=await game.evaluate(k=>JSON.parse(localStorage.getItem(k)),STORAGE_KEY);
  assert.equal(choice.character.actor,'haerin');assert.equal(choice.attempts.length,0);
  await shot(game,'characters');
- result.selection={restored:true,lockedOutfits:2,attempts:choice.attempts.length};
+ result.selection={restored:true,freeOutfits:['default','casual','aerobics'],lockedOutfits:2,attempts:choice.attempts.length};
  const q=JSON.parse(readFileSync('src/bank.json','utf8')).filter(q=>q.verified);
  assert.equal(q.length,80);
  const state=freshState();state.settings.fastGuard=false;state.run=createRun(state,q.slice(0,5),'study');

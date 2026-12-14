@@ -6,6 +6,7 @@ const read = file => readFileSync(new URL(file, import.meta.url));
 const binary = read('../../public/characters/rigs/vector/siyeon.wasm');
 const model = read('../../assets/siyeon-live2d/cubism/Siyeon.moc3');
 const meta = JSON.parse(read('../../assets/siyeon-live2d/cubism/validation.json'));
+const manifest = JSON.parse(read('../../assets/siyeon-live2d/svg/manifest.json'));
 const { module, instance: { exports: api } } = await WebAssembly.instantiate(binary);
 assert.deepEqual(WebAssembly.Module.imports(module), []);
 assert.equal(Buffer.from(api.memory.buffer, api.notices(), api.notices_len()).toString(), read('NOTICES.txt').toString());
@@ -24,8 +25,10 @@ const memory = api.memory.buffer;
 const base = api.data();
 const readFrame = () => new Float32Array(memory, api.data(), api.vertices() * 6);
 const poses = new Set();
+const pages = new Set();
 let maxVertices = 0;
-assert.equal(meta.poses.length, 12);
+assert.deepEqual(meta.poses, Object.keys(manifest.poses));
+assert.equal(meta.parameters.find(p => p.id === 'ParamPose').max, meta.poses.length - 1);
 for (const [pose, name] of meta.poses.entries()) {
   const params = rest.with(0, pose);
   assert.equal(api.frame(...params), 3, name);
@@ -48,6 +51,7 @@ for (const [pose, name] of meta.poses.entries()) {
       assert(x >= -0.01 && x <= 512.01 && y >= -0.01 && y <= 768.01, name + ' bounds');
       assert(u >= 0 && u <= 1 && v >= 0 && v <= 1 && a > 0 && a <= 1);
       assert(meta.textureSizes[page]);
+      pages.add(page);
     }
     if (closed === 2) {
       // Eyelid order is L, R. Left and right are from the character's perspective.
@@ -58,11 +62,12 @@ for (const [pose, name] of meta.poses.entries()) {
     }
   }
 }
-assert.equal(poses.size, 12);
+assert.equal(poses.size, meta.poses.length);
+assert.equal(pages.size, meta.textureSizes.length);
 for (let n=0; n<1800; n++) {
   const t = n/30;
   const wave = Math.sin(t);
-  assert(api.frame(Math.floor(n/50)%12, (1+wave)/2, wave, wave*5, wave*3, wave, -wave, n%2, n%2));
+  assert(api.frame(Math.floor(n/50)%meta.poses.length, (1+wave)/2, wave, wave*5, wave*3, wave, -wave, n%2, n%2));
   assert.equal(api.data(), base);
   assert.equal(api.memory.buffer, memory);
 }

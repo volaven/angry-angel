@@ -33,11 +33,13 @@ function pivot(ctx:CanvasRenderingContext2D,[x,y]:Point,degrees:number) {
 export function drawSkeleton(ctx:CanvasRenderingContext2D,actor:Actor,pose:Pose,p:Parameters,
                               images:Images|null,guide:boolean,spark:number) {
   const spec=parts(actor,pose),haerin=actor==='haerin';
-  const neckRoll=haerin?Math.max(-4,Math.min(4,p.ParamAngleZ*4/7)):p.ParamAngleZ;
-  const sleeve=p.ParamArm*(haerin?3:12);
+  // Match the smaller rotation range of the new folded-arm models in the native rig.
+  const compact=haerin||pose.startsWith('casual-')||pose.startsWith('aerobics-');
+  const neckRoll=compact?Math.max(-4,Math.min(4,p.ParamAngleZ*4/7)):p.ParamAngleZ;
+  const sleeve=p.ParamArm*(compact?3:12);
   const shoulderLift=2.5*p.ParamBreath*Math.min(1,Math.max(0,(415-spec.shoulder[1])/180));
   const head=()=>{
-    ctx.translate(0,-p.ParamAngleY*(haerin?.08:.2)-2.5*p.ParamBreath);
+    ctx.translate(0,-p.ParamAngleY*(compact?.08:.2)-2.5*p.ParamBreath);
     pivot(ctx,spec.neck,neckRoll);
   };
   const render=(part:Layer,alpha=1)=>{

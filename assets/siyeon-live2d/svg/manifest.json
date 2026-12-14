@@ -262,6 +262,80 @@
       "source": "assets/character-v2/english-blush-v2.png",
       "svgSha256": "05485411fb3fc6a7f2b488c2526d49a0a60eeeeb9bc593088a16bd9f678224ca",
       "textureSha256": "f4065ce31a380a0202b55f9e2fdf6fb130c2788d1be09e591db2f1b9a9b1da8e"
+    },
+    "casual_Body": {
+      "paths": 14113,
+      "svgSha256": "071384d155953f47a58127382efb36fbe5413ae121a9be4a888b42c2b6880de8",
+      "textureSha256": "6fa709054b403f58557f19ce900a4a3b075568ff728e7401404d01c74b509bf2",
+      "source": "assets/siyeon-live2d/art/casual.png"
+    },
+    "casual-idle_Arm": {
+      "paths": 2055,
+      "svgSha256": "94604b6c0db59959868cb3cb3e79c4ce1f2e5896f71d527f4cb9227133884420",
+      "textureSha256": "5bcda86157d56988635f28b15bd1ebeffb1295e182e730d35b63e4a88a2dbeda",
+      "source": "assets/siyeon-live2d/art/casual.png"
+    },
+    "casual-idle_LidR": {
+      "paths": 171,
+      "svgSha256": "c62ffcfe0a857edebc7c3778812909a4d032b2e68d465028c8276bf1352208df",
+      "textureSha256": "d57869bfd76451200851539a7a6d1397e86af01241af2765c11bc8641d0ca343",
+      "source": "assets/siyeon-live2d/art/expression.png"
+    },
+    "casual-idle_LidL": {
+      "paths": 124,
+      "svgSha256": "10f7111263324fcceb0b0f715fb992ae86f79b93e777387211598bc3e5c9157e",
+      "textureSha256": "c01defd36db7954cd82d31822f62c6608113a70468472a7c7bd97d359c4ffb7d",
+      "source": "assets/siyeon-live2d/art/expression.png"
+    },
+    "casual-idle_Head": {
+      "paths": 3749,
+      "svgSha256": "48107dbd909ffdbfcc321584862e37eecd35b76e0dacb111dde3005b7b0ba946",
+      "textureSha256": "a120192ecbc4cef35389e07650bb327c9896099a88497bcafe6737796581f26c",
+      "source": "assets/siyeon-live2d/art/casual.png"
+    },
+    "casual-blush_Head": {
+      "paths": 3754,
+      "svgSha256": "70e495aed19fa14c9165940a99aa23c8ded868ce4ea104861aba5cf2f631c54b",
+      "textureSha256": "12a27681a46ca86d0686dce5e16aa9150b0c360fcc0dff8fd330f685949a7507",
+      "source": "assets/siyeon-live2d/art/casual.png",
+      "expressionSource": "assets/siyeon-live2d/art/expression.png"
+    },
+    "aerobics_Body": {
+      "paths": 9373,
+      "svgSha256": "6f568896ecca8f122435f40e33b18e1d37945e07f3f09977fb2bd2b0f94ca16f",
+      "textureSha256": "ddf40abb361dac97a6123f6868250f988aff819f70601d1f6ffc0cb1f4a80a68",
+      "source": "assets/siyeon-live2d/art/aerobics.png"
+    },
+    "aerobics-idle_Arm": {
+      "paths": 447,
+      "svgSha256": "828c4c1e296de68ea060db8ba1c5040d83fd040a8c48911dfa7911ba75eb9324",
+      "textureSha256": "a621d991c754512756532185440cc5e62f1fca6943b147189d15d229a4926928",
+      "source": "assets/siyeon-live2d/art/aerobics.png"
+    },
+    "aerobics-idle_LidR": {
+      "paths": 171,
+      "svgSha256": "3ea4a3ecdedb6fd6bc041e72632903afc8dc0c97983c44c2b8352787554bdc69",
+      "textureSha256": "d57869bfd76451200851539a7a6d1397e86af01241af2765c11bc8641d0ca343",
+      "source": "assets/siyeon-live2d/art/expression.png"
+    },
+    "aerobics-idle_LidL": {
+      "paths": 124,
+      "svgSha256": "0edf1b42c53e6e4c77b5284fcbdc8c48305cffe316728104047acdf930a02e15",
+      "textureSha256": "c01defd36db7954cd82d31822f62c6608113a70468472a7c7bd97d359c4ffb7d",
+      "source": "assets/siyeon-live2d/art/expression.png"
+    },
+    "aerobics-idle_Head": {
+      "paths": 4242,
+      "svgSha256": "3961e3f0fafa427d1bf847865e4dd622834b2a5fe180364b70cea6029d2fa411",
+      "textureSha256": "8fabae29dbf9fd1efe0c93c30176aad6ba3420e5de88a84c969656abe70d788f",
+      "source": "assets/siyeon-live2d/art/aerobics.png"
+    },
+    "aerobics-blush_Head": {
+      "paths": 4265,
+      "svgSha256": "2f96ee9f786809397e40be14a9644699bc17223fa38e4ae8c576e6d173f76fdd",
+      "textureSha256": "2dc04b7ab4fb2080b830e9ddd93a6e215e1bfaa3ee25cf7daa7564eaff3b60ba",
+      "source": "assets/siyeon-live2d/art/aerobics.png",
+      "expressionSource": "assets/siyeon-live2d/art/expression.png"
     }
   },
   "poses": {
@@ -976,6 +1050,250 @@
       "hand": [
         346,
         358
+      ]
+    },
+    "casual-idle": {
+      "body": {
+        "asset": "casual_Body",
+        "rect": [
+          127.5,
+          127.5,
+          260,
+          640.5
+        ]
+      },
+      "arm": {
+        "asset": "casual-idle_Arm",
+        "rect": [
+          171.5,
+          277,
+          185,
+          96
+        ]
+      },
+      "head": {
+        "asset": "casual-idle_Head",
+        "rect": [
+          155,
+          30,
+          170,
+          162.5
+        ]
+      },
+      "lids": [
+        {
+          "asset": "casual-idle_LidR",
+          "rect": [
+            232,
+            107.5,
+            29,
+            18.5
+          ]
+        },
+        {
+          "asset": "casual-idle_LidL",
+          "rect": [
+            270,
+            115.5,
+            22,
+            16
+          ]
+        }
+      ],
+      "neck": [
+        247,
+        163
+      ],
+      "shoulder": [
+        218,
+        318
+      ],
+      "hand": [
+        332,
+        337
+      ]
+    },
+    "casual-blush": {
+      "body": {
+        "asset": "casual_Body",
+        "rect": [
+          127.5,
+          127.5,
+          260,
+          640.5
+        ]
+      },
+      "arm": {
+        "asset": "casual-idle_Arm",
+        "rect": [
+          171.5,
+          277,
+          185,
+          96
+        ]
+      },
+      "head": {
+        "asset": "casual-blush_Head",
+        "rect": [
+          155,
+          30,
+          170,
+          162.5
+        ]
+      },
+      "lids": [
+        {
+          "asset": "casual-idle_LidR",
+          "rect": [
+            232,
+            107.5,
+            29,
+            18.5
+          ]
+        },
+        {
+          "asset": "casual-idle_LidL",
+          "rect": [
+            270,
+            115.5,
+            22,
+            16
+          ]
+        }
+      ],
+      "neck": [
+        247,
+        163
+      ],
+      "shoulder": [
+        218,
+        318
+      ],
+      "hand": [
+        332,
+        337
+      ]
+    },
+    "aerobics-idle": {
+      "body": {
+        "asset": "aerobics_Body",
+        "rect": [
+          127.5,
+          127.5,
+          260,
+          640.5
+        ]
+      },
+      "arm": {
+        "asset": "aerobics-idle_Arm",
+        "rect": [
+          171.5,
+          277,
+          185,
+          96
+        ]
+      },
+      "head": {
+        "asset": "aerobics-idle_Head",
+        "rect": [
+          155,
+          30,
+          170,
+          162.5
+        ]
+      },
+      "lids": [
+        {
+          "asset": "aerobics-idle_LidR",
+          "rect": [
+            232,
+            107.5,
+            29,
+            18.5
+          ]
+        },
+        {
+          "asset": "aerobics-idle_LidL",
+          "rect": [
+            270,
+            115.5,
+            22,
+            16
+          ]
+        }
+      ],
+      "neck": [
+        247,
+        163
+      ],
+      "shoulder": [
+        218,
+        318
+      ],
+      "hand": [
+        332,
+        337
+      ]
+    },
+    "aerobics-blush": {
+      "body": {
+        "asset": "aerobics_Body",
+        "rect": [
+          127.5,
+          127.5,
+          260,
+          640.5
+        ]
+      },
+      "arm": {
+        "asset": "aerobics-idle_Arm",
+        "rect": [
+          171.5,
+          277,
+          185,
+          96
+        ]
+      },
+      "head": {
+        "asset": "aerobics-blush_Head",
+        "rect": [
+          155,
+          30,
+          170,
+          162.5
+        ]
+      },
+      "lids": [
+        {
+          "asset": "aerobics-idle_LidR",
+          "rect": [
+            232,
+            107.5,
+            29,
+            18.5
+          ]
+        },
+        {
+          "asset": "aerobics-idle_LidL",
+          "rect": [
+            270,
+            115.5,
+            22,
+            16
+          ]
+        }
+      ],
+      "neck": [
+        247,
+        163
+      ],
+      "shoulder": [
+        218,
+        318
+      ],
+      "hand": [
+        332,
+        337
       ]
     }
   }

@@ -1,6 +1,6 @@
 # 두 캐릭터와 모바일 앱 검증
 
-2026년 12월 14일 · 웹 빌드 `29bcc5fc5e82` · [Android 설치본 검증](android/README.md)
+2026년 12월 14일 · 웹 빌드 `63dd180c32b2` · [Android 설치본 검증](android/README.md)
 
 ## 사용 방법
 
@@ -8,18 +8,24 @@
 
 [Android 시작 화면](android/entry.webp) · [캐릭터 선택](characters.png) · [문제](android/play.webp) · [오답](android/reaction.webp) · [정답](correct.png) · [해린 확대](haerin-grin.png)
 
+## 추가 의상
+
+[캐릭터 선택 첫 쪽](outfits-casual.png)에서 시연의 [평상복](entry-casual.png)과 [라텍스 에어로빅 체육복](entry-aerobics.png)을 호감도 0점으로 선택했다. 두 의상 모두 네트워크를 끊고 다시 불러온 뒤 선택 표시와 시작 화면의 모델을 확인했다. 두 번째 쪽에서 이전 보상 의상 두 벌의 잠금도 확인했다.
+
+[평상복 대기](casual-idle.png) · [평상복 수줍음](casual-blush.png) · [체육복 대기](aerobics-idle.png) · [체육복 수줍음](aerobics-blush.png) · [해린의 수험서](study-offline.png)
+
 ## 검사 결과
 
 | 환경 | 확인한 내용 |
 | --- | --- |
-| Android 15 에뮬레이터 | 개발 서명 APK를 설치하고 앱 내부 자산 395개를 대조했다. 두 모델이 재생되고, 강제 종료 후 해린 선택과 답안 3개가 복원됐다. |
-| Edge 159 | [독립 세션에서 검증](browser.json)했다. 시연의 12개 모습과 해린의 8개 모습, 정지·재생·확대·본 표시와 동작 줄이기, 미리보기의 저장 0건을 확인했다. |
+| Android 15 에뮬레이터 | 개발 서명 APK의 자산 411개를 대조했다. [평상복](android/casual-play.webp)과 [체육복](android/aerobics-play.webp)으로 각각 앱을 다시 열어 선택 의상과 기존 답안 3개를 확인했다. 해린으로 바꿔 4번째 답을 선택한 뒤 다시 열어 기록을 확인했다. |
+| Edge 159 | [독립 세션에서 검증](browser.json)했다. 시연의 16개 모습과 해린의 8개 모습, 정지·재생·확대·본 표시와 동작 줄이기, 미리보기의 저장 0건을 확인했다. |
 | 오프라인 | 서비스 워커 등록 뒤 네트워크를 끊고 새로고침했다. 시연에서 해린으로 전환한 뒤 재실행하고 세 번 연속 오답과 정답을 입력했다. 답안 4개와 실행 ID가 유지됐다. [한숨](sigh.png) · [경멸](contempt.png) · [외면](ignore.png) |
-| 입력 및 복구 | 기존 단위 검사 17개, 탭 왕복 20회, 회전 중 일시정지, 정답 보상 중복 방지, 모의고사 만료, 복습 재등록을 검사했다. 출제 가능 80문항과 검수 대기 120문항이 유지됐다. |
+| 입력 및 복구 | 단위 검사 20개, 탭 왕복 20회, 회전 중 일시정지, 정답 보상 중복 방지, 모의고사 만료, 복습 재등록을 검사했다. 출제 가능 80문항과 검수 대기 120문항이 유지됐다. |
 | 시작 화면 | 568×320, 667×375, 844×390, 915×364, 1024×768, 1440×900에서 캐릭터 전환·설정·문제 풀기 버튼이 화면 안에 있는지 확인했다. |
 | 렌더러 | WASM 요청을 막고 부위별 대체 동작을 확인했다. 다음에는 모든 리그 자산을 차단하고 정적 대체 이미지를 확인했다. |
 | 모델 변환 | [시연](../../assets/siyeon-live2d/cubism/validation.json)과 [해린](../../assets/haerin/cubism/validation.json)의 CMO3 및 MOC3를 Ayatsuri2D로 다시 읽었다. 검사한 정점의 최대 오차는 0px였다. 각각 1,800프레임과 2,595프레임의 WASM 반복 계산에서 선형 메모리 크기가 유지됐다. |
-| 원화 | 레이어 PSD를 두 개의 판독기로 검사했다. 시연은 49개 레이어에 SVG 43개, 해린은 25개 레이어에 SVG 25개를 사용한다. [시연의 축](joints-on.png) · [해린의 축](haerin-bones.png) |
+| 원화 | 레이어 PSD를 두 개의 판독기로 검사했다. 시연은 67개 레이어에 SVG 55개, 해린은 25개 레이어에 SVG 25개를 사용한다. [시연의 축](joints-on.png) · [해린의 축](haerin-bones.png) |
 
 처음 로딩하는 동안 부위별 이미지가 고해상도 모델로 한 차례 교체될 수 있다. 동작 줄이기 검사는 이 차이를 동작 재생으로 오인하지 않도록 동일한 렌더러가 준비된 뒤 프레임을 비교한다.
 
@@ -42,6 +48,8 @@ npm ci --prefix scripts/cubism-source
 npm --prefix scripts/cubism-source run build
 npm --prefix scripts/cubism-source run verify
 node scripts/cubism-source/vectorize.mjs
+npm --prefix scripts/cubism-source run build:outfits
+npm --prefix scripts/cubism-source run verify:outfits
 npm --prefix scripts/cubism-source run build:haerin
 npm --prefix scripts/cubism-source run verify:haerin
 node --import tsx scripts/siyeon-motions.mjs

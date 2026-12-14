@@ -7,6 +7,8 @@
 
 시작 화면의 **시연** 또는 **해린**을 누른 뒤 문제 풀기로 입장한다. 학습 메뉴의 **캐릭터 선택**에서도 동료를 바꿀 수 있다. 기존 사용자의 선택 의상·오답·답안·호감도는 유지된다. 해린에게는 별도의 해금 조건이 없다.
 
+시연의 [평상복](reports/mobile-rig/entry-casual.png)과 [라텍스 에어로빅 체육복](reports/mobile-rig/entry-aerobics.png)은 캐릭터 선택 첫 쪽에서 바로 입을 수 있다. 둘째 쪽의 한복과 영국식 제복은 각각 호감도 30점과 60점에 열린다. 해린은 반바지와 반스타킹을 착용하고 [9급 공무원 국어 수험서](reports/mobile-rig/study-offline.png)를 든다.
+
 - [Android 8 이상용 오프라인 APK 빌드](android/README.md) · [검증 보고서](reports/mobile-rig/README.md)
 - [시연의 SVG와 모델](assets/siyeon-live2d/README.md) · [해린의 원화와 모델](assets/haerin/README.md) · [모델 제작 절차](scripts/cubism-export/README.md)
 - 개발 서버에서 [표정과 몸짓 미리보기](http://127.0.0.1:4176/previews/siyeon-rig/?actor=haerin&pose=question)를 열면 학습 기록을 변경하지 않고 각 표정과 동작을 확인할 수 있다. 이 미리보기는 설치 패키지에서 제외된다.

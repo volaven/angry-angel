@@ -9,6 +9,7 @@
 | 자료 | 파일 | 제작 지시문 |
 | --- | --- | --- |
 | 전신 | [base.png](art/base.png) | [전신 프롬프트](art/base.txt) |
+| 반바지·반스타킹·9급 공무원 국어 수험서 | [exam-kit.png](art/exam-kit.png) | [의상 교체 프롬프트](art/exam-kit.txt) |
 | 표정 8개 | [expressions.png](art/expressions.png) | [표정 프롬프트](art/expressions.txt) |
 
 [SVG 25개](svg/)를 [레이어 PSD](psd/Haerin_vector.psd)로 조립했다. [레이어 구성](psd/README.md)과 [기준점](svg/manifest.json)을 확인한다. 조정할 때는 [Haerin.cmo3](cubism/Haerin.cmo3) 복사본을 사용하고, 재생할 때는 [Haerin.model3.json](cubism/Haerin.model3.json)과 하위 파일을 함께 유지한다.

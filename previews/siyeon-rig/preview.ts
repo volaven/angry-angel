@@ -1,25 +1,26 @@
 import { CharacterDirector } from '../../src/character-director';
 import { dialogue } from '../../src/dialogue';
 import { haerinDialogue } from '../../src/haerin-dialogue';
-import type { Emotion } from '../../src/model';
-import rigs from '../../src/character-rigs.json';
+import { OUTFITS, type Emotion, type Outfit } from '../../src/model';
+import { siyeonPose, type Actor, type Pose } from '../../src/siyeon-motion';
 
-type Pose = keyof typeof rigs;
-type Actor = 'siyeon' | 'haerin';
 type Choice = [Pose, string, Emotion, number];
-const groups: {title: string; options: Choice[]}[] = [
-  {title: '서고의 사서', options: [
+type Group = {title: string; options: Choice[]};
+function costumeGroup(id: Exclude<Outfit, 'default'>, line: number): Group {
+  return {title: OUTFITS[id].name, options: [
+    [siyeonPose(id, 'idle'), '등장', 'idle', line],
+    [siyeonPose(id, 'blush'), '수줍음', 'blush', line],
+  ]};
+}
+const groups: Group[] = [
+  {title: OUTFITS.default.name, options: [
     ['idle', '등장', 'idle', 0], ['question', '질문', 'question', 0],
     ['correct', '정답', 'correct', 1], ['encourage', '격려', 'encourage', 1],
     ['sigh', '한숨', 'sigh', 1], ['contempt', '경멸', 'contempt', 0],
     ['ignore', '외면', 'ignore', 0], ['blush', '수줍음', 'blush', 0],
   ]},
-  {title: '한국사의 기록자', options: [
-    ['history-idle', '등장', 'idle', 1], ['history-blush', '수줍음', 'blush', 1],
-  ]},
-  {title: '영국식 제복', options: [
-    ['english-idle', '등장', 'idle', 2], ['english-blush', '수줍음', 'blush', 2],
-  ]},
+  costumeGroup('casual', 0), costumeGroup('aerobics', 1),
+  costumeGroup('history', 1), costumeGroup('english', 2),
 ];
 
 const director = new CharacterDirector(false);
@@ -63,7 +64,7 @@ function play(pose: Pose) {
   syncPlayback();
 }
 
-function addGroup({title, options}: typeof groups[number]) {
+function addGroup({title, options}: Group) {
   const section = document.createElement('div');
   section.setAttribute('role', 'group');
   section.setAttribute('aria-label', title);

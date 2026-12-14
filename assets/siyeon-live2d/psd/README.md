@@ -1,5 +1,9 @@
 # 시연의 Cubism 편집용 원화
 
+현재 게임의 다섯 의상은 [Siyeon_vector.psd](Siyeon_vector.psd)에서 편집합니다. 새 평상복은 `Outfit_casual`, 라텍스 에어로빅 체육복은 `Outfit_aerobics` 그룹입니다. 각 그룹에 몸통 하나와 대기·수줍음 두 자세가 있습니다. 두 새 그룹에서는 자세 안에 팔·머리·오른눈꺼풀·왼눈꺼풀이 나란히 들어 있습니다. `shoulder`는 두 팔을 포갠 자세의 팔꿈치 위치입니다. 머리를 돌릴 때 눈꺼풀도 같은 축으로 돌립니다.
+
+아래는 기존 세 의상의 원본 보존용 파일에 대한 설명입니다. 두 파일은 [벡터화와 의상 등록](../README.md) 과정으로 연결됩니다.
+
 [Siyeon_import.psd](Siyeon_import.psd)는 [지정 커밋의 원화](https://github.com/volaven/angry-angel/tree/3a9a51396ef904f72899bd400eab1ce732733e6d/assets/character-v2)를 1024×1536 픽셀, RGB 8비트, 투명 배경의 레이어 PSD로 조립한 파일입니다. [Cubism의 PSD 가져오기](https://docs.live2d.com/en/cubism-editor-manual/psd-import/)로 열어 편집할 수 있습니다. PSD는 이미지와 부위별 위치를 담고 있습니다. 자체적으로 변형기나 애니메이션을 실행하지는 않습니다.
 
 1. 처음에는 `Outfit_default` 안의 `default_Body`와 `Pose_idle`만 보입니다. 의상 폴더는 하나만 켜고, 그 안에서 몸통과 원하는 포즈 하나를 표시합니다.

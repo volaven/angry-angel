@@ -2,7 +2,7 @@
   "browser": "159.0.4402.55",
   "physicalDeviceTested": false,
   "officialCubismEditorTested": false,
-  "modelPoses": 12,
+  "modelPoses": 16,
   "haerinPoses": 8,
   "previewWrites": 0,
   "poseControls": [
@@ -18,6 +18,11 @@
   ],
   "selection": {
     "restored": true,
+    "freeOutfits": [
+      "default",
+      "casual",
+      "aerobics"
+    ],
     "lockedOutfits": 2,
     "attempts": 0
   },

@@ -1,8 +1,12 @@
-import type { Emotion } from './model';
+import type { Emotion, Outfit } from './model';
 
 export const poses = ['idle','question','sigh','contempt','ignore','correct','encourage','blush',
-  'history-idle','history-blush','english-idle','english-blush'] as const;
+  'history-idle','history-blush','english-idle','english-blush',
+  'casual-idle','casual-blush','aerobics-idle','aerobics-blush'] as const;
 export type Pose = typeof poses[number];
+export function siyeonPose(outfit:Outfit,emotion:Emotion):Pose {
+  return outfit==='default' ? emotion : `${outfit}-${emotion==='blush'?'blush':'idle'}`;
+}
 export type Actor = 'siyeon'|'haerin';
 export type Cue = 'enter'|'question'|'idle'|'feedback';
 export type Parameters = {

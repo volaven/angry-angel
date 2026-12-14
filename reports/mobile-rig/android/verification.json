@@ -1,0 +1,107 @@
+{
+  "initial": "settings",
+  "bounds": {
+    "width": 866,
+    "height": 412,
+    "contentHeight": 412,
+    "dpr": 2.625
+  },
+  "initialAnswerCount": 3,
+  "wardrobe": [
+    {
+      "outfit": "casual",
+      "actor": "siyeon",
+      "pose": "casual-idle",
+      "renderer": "moc3",
+      "entryFrames": 6,
+      "playFrames": 6,
+      "haerinSwitch": true,
+      "restored": true
+    },
+    {
+      "outfit": "aerobics",
+      "actor": "siyeon",
+      "pose": "aerobics-idle",
+      "renderer": "moc3",
+      "entryFrames": 6,
+      "playFrames": 6,
+      "haerinSwitch": true,
+      "restored": true
+    }
+  ],
+  "locked": 2,
+  "original": {
+    "rig": "ready",
+    "paused": "false",
+    "actor": "siyeon",
+    "pose": "aerobics-idle",
+    "cue": "enter",
+    "phase": "idle",
+    "events": "2",
+    "loading": "false",
+    "renderer": "moc3"
+  },
+  "idleFrames": 6,
+  "entry": {
+    "rig": "ready",
+    "paused": "false",
+    "actor": "haerin",
+    "pose": "idle",
+    "cue": "enter",
+    "phase": "idle",
+    "events": "3",
+    "loading": "false",
+    "renderer": "moc3"
+  },
+  "resume": {
+    "rig": "ready",
+    "paused": "false",
+    "actor": "haerin",
+    "pose": "ignore",
+    "cue": "feedback",
+    "phase": "feedback",
+    "events": "4",
+    "loading": "false",
+    "renderer": "moc3"
+  },
+  "questionFrames": 6,
+  "question": {
+    "rig": "ready",
+    "paused": "false",
+    "actor": "haerin",
+    "pose": "question",
+    "cue": "question",
+    "phase": "idle",
+    "events": "5",
+    "loading": "false",
+    "renderer": "moc3"
+  },
+  "feedbackFrames": 6,
+  "feedback": {
+    "rig": "ready",
+    "paused": "false",
+    "actor": "haerin",
+    "pose": "ignore",
+    "cue": "feedback",
+    "phase": "idle",
+    "events": "6",
+    "loading": "false",
+    "renderer": "moc3"
+  },
+  "answerCount": 4,
+  "recoveredActor": {
+    "rig": "ready",
+    "paused": "false",
+    "actor": "haerin",
+    "pose": "ignore",
+    "cue": "feedback",
+    "phase": "feedback",
+    "events": "1",
+    "loading": "false",
+    "renderer": "moc3"
+  },
+  "recovered": "play",
+  "pdf": true,
+  "hiddenPush": true,
+  "exportPicker": true
+}

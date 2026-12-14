@@ -3,7 +3,22 @@ export type Emotion='idle'|'question'|'sigh'|'contempt'|'ignore'|'correct'|'enco
 export interface ExamQuestion {id:string;year:number;book:string;subject:Subject;number:number;stem:string;choices:string[];answer:number;images:string[];source:string;sourcePage:number;answerSource:string;verified:boolean;explanation:string;distractors:string[];explanationStatus:'reviewed'|'pending';lawNote?:string;presentation?:import('./presentation').QuestionPresentation;}
 export interface StudyRun {id:string;mode:'study'|'review'|'mock'|'daily';ids:string[];index:number;answers:Record<string,number>;graded:Record<string,boolean>;createdAt:number;deadline?:number;finishedAt?:number;combo:number;wrongStreak:number;fastStreak:number;lockedUntil:number;visibleMs:Record<string,number>;seenBefore:string[];additional:boolean;}
 export interface WrongAnswerEntry {questionId:string;active:boolean;wrongCount:number;lastWrongAt:number;reviewedAt?:number;}
-export interface CharacterProgress {affinity:number;awards:Record<string,number>;daily:Record<string,number>;outfit:'default'|'history'|'english';actor?:'siyeon'|'haerin';}
+export const OUTFITS={
+ default:{name:'서고의 사서',min:0},
+ casual:{name:'평상복',min:0},
+ aerobics:{name:'라텍스 에어로빅 체육복',min:0},
+ history:{name:'한국사의 기록자',min:30},
+ english:{name:'영국식 제복',min:60},
+} as const;
+export type Outfit=keyof typeof OUTFITS;
+export interface CharacterProgress {affinity:number;awards:Record<string,number>;daily:Record<string,number>;outfit:Outfit;actor?:'siyeon'|'haerin';}
+function isOutfit(id:string):id is Outfit{return Object.hasOwn(OUTFITS,id);}
+export function equipOutfit(character:CharacterProgress,id:string){
+ if(!isOutfit(id)||character.affinity<OUTFITS[id].min)return false;
+ character.actor='siyeon';
+ character.outfit=id;
+ return true;
+}
 export interface DailyQuest {date:string;newIds:string[];reviewIds:string[];}
 export interface Attempt {id:string;runId:string;questionId:string;answer:number|null;correct:boolean;mode:StudyRun['mode'];at:number;}
 export interface Settings {gentle:boolean;voice:boolean;reducedMotion:boolean;fastGuard:boolean;dailyNew:number;dailyReview:number;notifyTime:string;harshPush:boolean;}

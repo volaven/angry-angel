@@ -53,6 +53,22 @@
       {
         "Name": "english-blush",
         "File": "expressions/english-blush.exp3.json"
+      },
+      {
+        "Name": "casual-idle",
+        "File": "expressions/casual-idle.exp3.json"
+      },
+      {
+        "Name": "casual-blush",
+        "File": "expressions/casual-blush.exp3.json"
+      },
+      {
+        "Name": "aerobics-idle",
+        "File": "expressions/aerobics-idle.exp3.json"
+      },
+      {
+        "Name": "aerobics-blush",
+        "File": "expressions/aerobics-blush.exp3.json"
       }
     ],
     "Motions": {

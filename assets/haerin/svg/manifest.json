@@ -11,10 +11,10 @@
       "textureSha256": "160edf35d8f91d0535a87556ef1730552059f7a2cbab3a0abf91b59976a2f59d"
     },
     "default_Body": {
-      "paths": 1870,
-      "source": "assets/haerin/art/base.png",
-      "svgSha256": "347edd6635f3ec93d570600339db78be9a7b5a2b94d4bcbab830cf1a90244a3e",
-      "textureSha256": "a4ad6cb591f882246765dbf9538f29046d0ecab46e6cdaed550497dcd5261c62"
+      "paths": 11941,
+      "source": "assets/haerin/art/exam-kit.png",
+      "svgSha256": "9700d58ab46e082f837c66722a9ca745e8820372f09d2930da981526daa25407",
+      "textureSha256": "9a4b2a08319b4e86e65e6cfc156451c2e8402d57abd71f0f8b39f35161aa09d9"
     },
     "default_Arm": {
       "paths": 590,

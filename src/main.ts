@@ -6,6 +6,7 @@ import './image-ui.css';
 import './companions.css';
 import {haerinDialogue,haerinGentle} from './haerin-dialogue';
 import {CharacterDirector} from './character-director';
+import {siyeonPose} from './siyeon-motion';
 const director=new CharacterDirector();
 const isAndroidBundle=location.hostname==='appassets.androidplatform.net';
 import {subjectArt} from './subject-art';
@@ -20,7 +21,7 @@ navigation.reading ||= {}; navigation.lessonTabs ||= {};
 const tabKey=()=>state.run?state.run.id+'/'+state.run.ids[state.run.index]:'';
 
 import rawBank from './bank.json';
-import {SUBJECTS,STORAGE_KEY,loadState,freshState,createRun,answerQuestion,nextQuestion,finishRun,score,dailyQuest,localDate,type AppState,type ExamQuestion,type Emotion,type StudyRun} from './model';
+import {SUBJECTS,STORAGE_KEY,OUTFITS,equipOutfit,loadState,freshState,createRun,answerQuestion,nextQuestion,finishRun,score,dailyQuest,localDate,type AppState,type ExamQuestion,type Emotion,type StudyRun} from './model';
 import {dialogue,gentle} from './dialogue';
 const bank=rawBank as ExamQuestion[];const app=document.querySelector<HTMLDivElement>('#app')!;
 let state:AppState;try{state=loadState(localStorage.getItem(STORAGE_KEY))}catch{app.innerHTML='<main><h1>학습 기록을 안전하게 복구해야 합니다.</h1><p>기존 기록은 덮어쓰지 않았습니다. 저장 데이터를 내보낸 뒤 확인해 주세요.</p><button id="recover">원본 기록 내려받기</button></main>';document.querySelector('#recover')!.addEventListener('click',()=>download(localStorage.getItem(STORAGE_KEY)||'','siyeon-recovery.json'));throw Error('Storage recovery required');}
@@ -38,16 +39,16 @@ function say(e:Emotion,n:number){
 }
 function react(e:Emotion,idx?:number){emotion=e;line=say(e,idx??Math.floor(Math.random()*3));cutin=!state.settings.reducedMotion&&screen==='play';}
 function pose(e:Emotion){
- const outfit=state.character.outfit;
- return actor()==='haerin'||outfit==='default'?e:outfit+(e==='blush'?'-blush':'-idle');
+ return actor()==='haerin'?e:siyeonPose(state.character.outfit,e);
 }
 function reaction(){return cutin?`<section class="cutin" role="status" aria-label="${actorName()}의 판정 반응"><div class="dialogue-heading"><b>${actorName()}</b>${button('닫기','close','plain',`aria-label="${actorName()} 반응 닫기"`)}</div><p>${escape(line)}</p></section>`:'';}
 function character(){return `<aside class="character ${cutin?'has-reaction':''}" aria-label="${actorName()}"><div data-character-slot></div><div class="dialogue" role="status"><b>${actorName()}</b><p>${escape(line)}</p></div><div class="desktop-reaction">${reaction()}</div></aside>`;}
-function header(){const spec=SCREENS[screen],r=state.run,q=r&&bank.find(q=>q.id===r.ids[r.index]);const info=screen==='play'&&r&&q?`<div class="lesson-meta"><strong>${escape(q.subject)}</strong><small>${q.year} · ${q.number}번</small><span class="progress">${r.index+1} / ${r.ids.length}</span>${r.deadline?'<time id="clock"></time>':''}</div>`:`<div class="brand"><span>${spec.title}</span></div>`;return `<header class="app-header"><div class="back-slot">${screen!=='entry'?button('←','back','icon','aria-label="뒤로 가기"'):''}</div>${info}<nav aria-label="화면 조작">${screen==='play'?button('일시정지','pause','icon'):screen!=='settings'?button('설정','settings','icon'):''}</nav></header>`;}
+function header(){const spec=SCREENS[screen],r=state.run,q=r&&bank.find(q=>q.id===r.ids[r.index]);const affinity=screen==='wardrobe'?`<span class="wardrobe-affinity">호감도 ${state.character.affinity} / 100 · 하루 최대 10점</span>`:'';
+ const info=screen==='play'&&r&&q?`<div class="lesson-meta"><strong>${escape(q.subject)}</strong><small>${q.year} · ${q.number}번</small><span class="progress">${r.index+1} / ${r.ids.length}</span>${r.deadline?'<time id="clock"></time>':''}</div>`:`<div class="brand"><span>${spec.title}</span>${affinity}</div>`;return `<header class="app-header"><div class="back-slot">${screen!=='entry'?button('←','back','icon','aria-label="뒤로 가기"'):''}</div>${info}<nav aria-label="화면 조작">${screen==='play'?button('일시정지','pause','icon'):screen!=='settings'?button('설정','settings','icon'):''}</nav></header>`;}
 function title(_kicker:string,text:string,sub=''){return `<div class="section-title"><h1>${text}</h1>${sub?`<p>${sub}</p>`:''}</div>`;}
 function switcher(){
  const outfit=state.character.outfit;
- const choices=[['siyeon','시연',outfit==='default'?'idle':outfit+'-idle'],['haerin','해린','haerin-idle']];
+ const choices=[['siyeon','시연',siyeonPose(outfit,'idle')],['haerin','해린','haerin-idle']];
  return `<div class="companion-switch" role="group" aria-label="함께 공부할 캐릭터">${choices.map(([id,name,src])=>
   button(`<span class="companion-face"><img src="/characters/runtime/${src}.webp" alt=""></span>${name}`,'companion:'+id,
    actor()===id?'primary companion':'companion',`aria-pressed="${actor()===id}" aria-label="${name} 선택"`)).join('')}</div>`;
@@ -68,19 +69,17 @@ function wrongScreen(){return title('WASTE ARCHIVE','폐기물 보관소',state.
 function settings(){const s=state.settings;return title('PREFERENCES','당신의 공부 방식')+`<section class="settings paper">${([['gentle','순화 모드','독설 대신 차분한 피드백을 표시합니다.'],['reducedMotion','연출 줄이기','컷인과 움직임을 줄입니다.'],['fastGuard','빠른 응답 감지','새 문제의 연속 빠른 응답에 3초 읽기 시간을 둡니다.']] as const).map(([key,label,desc])=>`<label class="setting-row"><span><b>${label}</b><small>${desc}</small></span><input type="checkbox" data-setting="${key}" ${s[key]?'checked':''}></label>`).join('')}<label class="setting-row">하루 새 문제 <input type="number" min="1" max="100" value="${s.dailyNew}" data-setting="dailyNew"></label><label class="setting-row">하루 복습 <input type="number" min="0" max="50" value="${s.dailyReview}" data-setting="dailyReview"></label><p>오늘 확정한 과제는 유지하고 다음 날부터 적용합니다.</p>${isAndroidBundle?'':`<h2>복습 알림</h2><label class="setting-row">알림 시각 <input type="time" value="${s.notifyTime}" data-setting="notifyTime"></label><label class="setting-row">독설 알림 허용 <input type="checkbox" data-setting="harshPush" ${s.harshPush?'checked':''}></label><p>기본 잠금화면 문구: 시연이 복습을 기다리고 있어요.</p>${button(state.notification.enabled?'알림 끄기':'알림 켜기',state.notification.enabled?'push-off':'push-on')}`}${button('기록 내보내기','export')}${button('돌아가기','settings-back','primary')}<p id="push-status" role="status"></p></section>`;}
 function wardrobe(){
  const c=state.character;
- const options=[
-  ['default','시연','서고의 사서',0],['haerin','해린','재수생 라이벌',0],
-  ['history','시연','한국사의 기록자',30],['english','시연','영국식 제복',60],
- ] as const;
- return title('','함께 공부할 사람',`호감도 ${c.affinity} / 100 · 하루 최대 10점`)+
-  `<div class="selection-grid companions">${options.map(([id,name,role,min])=>{
+ const pages=[['default','haerin','casual','aerobics'],['history','english']] as const;
+ const page=navigation.current.page===1?1:0;
+ return `<div class="selection-grid companions${page?' affinity-outfits':''}" role="group" aria-label="함께 공부할 사람">${pages[page].map(id=>{
+   const {name,min}=id==='haerin'?{name:'재수생 라이벌',min:0}:OUTFITS[id];
    const equipped=actor()==='haerin'?id==='haerin':id===c.outfit;
-   const art=id==='default'?'idle':id+'-idle';
+   const art=id==='haerin'?'haerin-idle':siyeonPose(id,'idle');
    return button(`<span class="outfit-art"><img src="/characters/runtime/${art}.webp" alt=""></span>
-      <b>${name}</b><small>${role}</small><span class="card-status">${equipped?'✓ 선택 중':c.affinity<min?min+'점 해금':'선택하기'}</span>`,
+      <b>${id==='haerin'?'해린':'시연'}</b><small>${name}</small><span class="card-status">${equipped?'✓ 선택 중':c.affinity<min?min+'점 해금':'선택하기'}</span>`,
     id==='haerin'?'companion:haerin':'outfit:'+id,'menu-card outfit',
     `${c.affinity<min?'disabled':''} aria-pressed="${equipped}"`);
-  }).join('')}</div><p>호감도 10점에 수줍은 표정 해금 · 정답 5콤보마다 1점</p>`;
+  }).join('')}</div><div class="wardrobe-footer"><p>정답 5콤보마다 1점 · 호감도 10점에 수줍은 표정 해금</p>${pager(page,pages.length)}</div>`;
 }
 function history(){return title('STUDY LOG','노력은 지워지지 않아요.')+`<div class="stats"><div><b>${state.attempts.length}</b>전체 응답</div><div><b>${new Set(state.attempts.map(a=>a.questionId)).size}</b>경험한 문제</div><div><b>${state.attempts.filter(a=>a.correct).length}</b>정답 기록</div></div><div class="paper">${[...state.attempts].reverse().map(a=>{const q=bank.find(q=>q.id===a.questionId);return `<p>${new Date(a.at).toLocaleString('ko')} · ${q?.subject} ${q?.number}번 · ${a.correct?'정답':'복습 필요'} · ${a.mode==='review'?'복습':'학습'}</p>`}).join('')||'아직 학습 기록이 없습니다.'}</div>`;}
 function sources(){return title('SOURCE AUDIT','원문과 검수 현황','추론한 정답은 출제하지 않습니다. 미검수 문항은 학습에서 제외합니다.')+`<div class="paper"><p>수집 ${bank.length}문항 · 출제 가능 ${bank.filter(q=>q.verified).length}문항</p><p>공식 최종정답 게시물: <a target="_blank" href="https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464">2024</a> / <a target="_blank" href="https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704">2025</a></p><p>공식 문서 사본과 게시물의 파일명·용량을 대조했습니다. 원문·해설 검수 결과는 아래에 표시합니다.</p>${SUBJECTS.map(s=>`<h2>${s}</h2>${[2024,2025].map(y=>`<p>${y}: ${bank.filter(q=>q.year===y&&q.subject===s&&q.verified).length}/20 · <a href="/exams/${y}-${SUBJECTS.indexOf(s)}.pdf" target="_blank">원문</a></p>`).join('')}`).join('')}</div>`;}
@@ -140,15 +139,18 @@ document.addEventListener('click',async event=>{if(needsRotation(innerWidth,inne
  else if(action==='companion'&&(value==='haerin'||value==='siyeon')){
   if(actor()===value)return;
   state.character.actor=value;restoreReaction();save();
- }else if(action==='outfit'&&(value==='default'||value==='history'||value==='english')){
-  const min=value==='history'?30:value==='english'?60:0;
-  if(state.character.affinity<min)return;
-  state.character.actor='siyeon';state.character.outfit=value;restoreReaction();save();
+ }else if(action==='outfit'){
+  if(!equipOutfit(state.character,value))return;
+  restoreReaction();save();
  }
  else if(action==='inspect'){previewId=value;screen='inspect';}
  else if(action==='push-on'||action==='push-off'){await push(action==='push-on');return;}
  else if(action in SCREENS)screen=action as ScreenId;
  render();
+ if(screen==='wardrobe'&&event.detail===0){
+  const target=action==='page'?'.outfit:enabled, .pager button:enabled':'.outfit[aria-pressed=true]';
+  app.querySelector<HTMLButtonElement>(target)?.focus({preventScroll:true});
+ }
 });
 document.addEventListener('change',event=>{if(needsRotation(innerWidth,innerHeight))return;const input=event.target as HTMLInputElement;const k=input.dataset.setting;if(!k)return;const settings=state.settings as unknown as Record<string,unknown>;settings[k]=input.type==='checkbox'?input.checked:input.type==='number'?Math.max(Number(input.min),Math.min(Number(input.max),Number(input.value)||0)):input.value;save();});
 let last=performance.now(),elapsedSave=0;setInterval(()=>{const now=performance.now(),delta=Math.min(1500,now-last);last=now;const r=state.run;syncOrientation(app,r&&!r.finishedAt?r.deadline:undefined);if(!r||r.finishedAt)return;
