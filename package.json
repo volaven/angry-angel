@@ -9,13 +9,17 @@
     "test": "tsx --test tests/*.test.ts",
     "preview": "vite preview --host 127.0.0.1 --port 4176 --strictPort",
     "test:ui": "tsx scripts/landscape-audit.mjs",
-    "test:flow": "tsx scripts/landscape-flow-audit.mjs"
+    "test:flow": "tsx scripts/landscape-flow-audit.mjs",
+    "test:rig": "node scripts/cubism-wasm/verify.mjs && node scripts/cubism-export/verify-haerin.mjs && tsx scripts/character-director-audit.mjs && tsx scripts/siyeon-rig-audit.mjs",
+    "art:runtime": "node scripts/siyeon-runtime.mjs"
   },
   "devDependencies": {
-    "vite": "^7.3.0",
-    "typescript": "^5.9.0",
-    "tsx": "^4.21.0",
+    "@neplex/vectorizer": "0.1.0",
+    "@playwright/test": "^1.58.0",
     "@types/node": "^24.0.0",
-    "@playwright/test": "^1.58.0"
+    "sharp": "0.34.5",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.0"
   }
 }

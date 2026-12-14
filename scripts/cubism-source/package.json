@@ -1,0 +1,16 @@
+{
+  "name": "siyeon-psd-source",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node export.mjs",
+    "verify": "node verify.mjs",
+    "build:haerin": "node haerin.mjs",
+    "verify:haerin": "node verify-haerin.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@webtoon/psd": "0.4.0",
+    "ag-psd": "34.2.6"
+  }
+}

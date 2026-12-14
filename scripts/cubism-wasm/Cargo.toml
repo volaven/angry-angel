@@ -1,0 +1,19 @@
+[package]
+name = "siyeon"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ayatsuri-core = { path = "../../../.siyeon-ayatsuri/crates/core", default-features = false }
+ayatsuri-import = { path = "../../../.siyeon-ayatsuri/crates/import", default-features = false }
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+codegen-units = 1
+lto = true
+strip = true

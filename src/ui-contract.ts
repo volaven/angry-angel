@@ -1,7 +1,7 @@
 export type ScreenId = 'entry'|'home'|'subjects'|'mocks'|'play'|'result'|'wrong'|'settings'|'wardrobe'|'history'|'sources'|'inspect'|'pause';
 type Contract={family:'entry'|'selection'|'lesson'|'result'|'dialogue'|'dedicated';title:string;back:ScreenId;layout:string;actions:readonly string[]};
 export const SCREENS:Record<ScreenId,Contract>={
- entry:{family:'entry',title:'',back:'entry',layout:'title-art',actions:['settings']},
+ entry:{family:'entry',title:'',back:'entry',layout:'title-art',actions:['settings','companion']},
  home:{family:'selection',title:'학습 메뉴',back:'entry',layout:'cards-4',actions:['settings']},
  subjects:{family:'selection',title:'과목 학습',back:'home',layout:'cards-4',actions:['settings']},
  mocks:{family:'selection',title:'실전 모의고사',back:'home',layout:'cards-2',actions:['settings']},
@@ -9,7 +9,7 @@ export const SCREENS:Record<ScreenId,Contract>={
  result:{family:'result',title:'학습 결과',back:'home',layout:'document',actions:['settings']},
  wrong:{family:'dedicated',title:'폐기물 보관소',back:'home',layout:'list',actions:['settings']},
  settings:{family:'dedicated',title:'설정',back:'home',layout:'document',actions:[]},
- wardrobe:{family:'selection',title:'시연의 기록실',back:'home',layout:'cards-3',actions:['settings']},
+ wardrobe:{family:'selection',title:'캐릭터 선택',back:'home',layout:'cards-4',actions:['settings']},
  history:{family:'dedicated',title:'학습 기록',back:'home',layout:'document',actions:['settings']},
  sources:{family:'dedicated',title:'원문 검수 현황',back:'home',layout:'document',actions:['settings']},
  inspect:{family:'dedicated',title:'해설 다시 보기',back:'result',layout:'document',actions:['settings']},

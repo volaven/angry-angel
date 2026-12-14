@@ -1,0 +1,31 @@
+{
+  "browser": "159.0.4402.55",
+  "physicalDeviceTested": false,
+  "officialCubismEditorTested": false,
+  "modelPoses": 12,
+  "haerinPoses": 8,
+  "previewWrites": 0,
+  "poseControls": [
+    "pause",
+    "resume",
+    "reduced",
+    "skeleton",
+    "zoom"
+  ],
+  "fallbacks": [
+    "layers",
+    "static"
+  ],
+  "selection": {
+    "restored": true,
+    "lockedOutfits": 2,
+    "attempts": 0
+  },
+  "offline": {
+    "entry": true,
+    "study": true,
+    "renderer": "moc3",
+    "attempts": 4,
+    "restored": true
+  }
+}

@@ -1,1 +1,24 @@
-{"id": "/siyeon-exam", "name": "합격하시든가, 쓰레기로 남으시든가", "short_name": "합격하시든가", "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#eee9e0", "theme_color": "#171e2c", "lang": "ko", "orientation": "landscape"}
+{
+  "id": "/siyeon-exam",
+  "name": "합격하시든가, 쓰레기로 남으시든가",
+  "short_name": "합격하시든가",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eee9e0",
+  "theme_color": "#171e2c",
+  "lang": "ko",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "/book-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/book-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

@@ -3,6 +3,14 @@
 성인 공무원 수험생용 독립 웹앱. 프로젝트 상태: **구현·콘텐츠 검수 진행 중**.
 원본 매쓰히어로즈 프로젝트는 수정하지 않으며 저장 키는 `siyeon-exam.v1`이다.
 
+## 모바일 앱과 캐릭터 선택
+
+시작 화면의 **시연** 또는 **해린**을 누른 뒤 문제 풀기로 입장한다. 학습 메뉴의 **캐릭터 선택**에서도 동료를 바꿀 수 있다. 기존 사용자의 선택 의상·오답·답안·호감도는 유지된다. 해린에게는 별도의 해금 조건이 없다.
+
+- [Android 8 이상용 오프라인 APK 빌드](android/README.md) · [검증 보고서](reports/mobile-rig/README.md)
+- [시연의 SVG와 모델](assets/siyeon-live2d/README.md) · [해린의 원화와 모델](assets/haerin/README.md) · [모델 제작 절차](scripts/cubism-export/README.md)
+- 개발 서버에서 [표정과 몸짓 미리보기](http://127.0.0.1:4176/previews/siyeon-rig/?actor=haerin&pose=question)를 열면 학습 기록을 변경하지 않고 각 표정과 동작을 확인할 수 있다. 이 미리보기는 설치 패키지에서 제외된다.
+
 ## 실행
 
 ```powershell
@@ -71,7 +79,7 @@ node scripts/offline-audit.mjs
 
 UI 검사는 설치된 Edge를 사용한다. 개발 서버 4176, 빌드 서버 4180, 푸시 서버 4186을 먼저 실행한다. 스크린샷은 `reports/screens`에 저장된다. 실제 휴대전화 시험은 별도로 필요하다.
 
-APK는 생성하지 않았다.
+위 웹 버전의 검사 내역과 현재 Android 설치본의 검증 결과는 구분해 기록한다.
 
 
 ## 화면 이관 (2026-10-30)

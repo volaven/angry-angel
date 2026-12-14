@@ -1,0 +1,909 @@
+{
+  "file": "Siyeon_import.psd",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 10973680,
+  "sha256": "fa952003c411c96b9cc018216b0e029755c76ef076f79cff63feee118db58777",
+  "sourceCommit": "3a9a51396ef904f72899bd400eab1ce732733e6d",
+  "sourceHashes": {
+    "assets/character-v2/body-default.png": "f5e34c3678f1e8e03a9d1c2c306a9f4e99c991db570c4806133136f193b676fd",
+    "assets/character-v2/contempt.png": "886a415317cf1c92c0691392e87b531ded7ef367ae7a8632ae5c9226bfbb465c",
+    "assets/character-v2/idle-v2.png": "98c990556669c39855c1d54b20cf259e46837cf2eba0093c5317f7ad8dc0711c",
+    "assets/character-v2/question.png": "ef827ae89f3ca4e549cc481919b8f509a75f530b7ef957b8d832cf0151bb0b90",
+    "assets/character-v2/question-v2.png": "2c111c786151ddc03347e3ef09f808729af48de02bbcd7eeab539fbca64ceaa1",
+    "assets/character-v2/sigh-v2.png": "6a9e857a0e901792dac48eff6b0f6d68fe7f80d884aadb234cc120177d3fa241",
+    "assets/character-v2/contempt-v2.png": "3630b5a583abd19a342252750cf0e2c037206af181c201f2de2f71215996e611",
+    "assets/character-v2/ignore-v2.png": "62758584e5c59f797f0a0f2dfbe8360377a785e2bc90e9863ef278c3ed639682",
+    "assets/character-v2/correct.png": "9e905f85498c6ea1117a5e5edc7f3159662b0eb5fc99b46fd6513ba7ba624acc",
+    "assets/character-v2/correct-v2.png": "9c8e2308827c903e430ee21ed2cc73e764ff9ccafc5b7a166b820ef447a5e57a",
+    "assets/character-v2/encourage-v2.png": "47a7ec568bfb53055599426969c2ace25e294facb4253d0367fb072e550c4861",
+    "assets/character-v2/blush-v2.png": "2ea9589318c73936390b60d0b3aa361f8824c791aee3471602ddc9de50ce6403",
+    "assets/character-v2/body-history.png": "f8345cd34ab5396e4697abb396c55d40eb9d2ae2e1433c9721cba3586c781acb",
+    "assets/character-v2/history-idle.png": "77bdade43dc5df7f42ba8599367722f9d5f6829f86b5e32ad05f99079d2a94ac",
+    "assets/character-v2/history-idle-v2.png": "106333247bd4ddca3f12b8e03d320e72ce0affbb7c05e6f6ac2303e314dc9b34",
+    "assets/character-v2/history-blush-v2.png": "baeae1736f473db9adbbbee0e1e80f070441610a9f381362b8f6aabad5249fda",
+    "assets/character-v2/body-english.png": "236fb3c77b5c8261b1e4a47e2055a96e19c439c904f3ab689e0581541dee50d0",
+    "assets/character-v2/english-idle.png": "ab514ab03bfc29404741b8515216ce2a278ad7368402d1328f052f03daa4c5ae",
+    "assets/character-v2/english-idle-v2.png": "4af8a30a9061b2b6ec7f08687ccc656a7a509b31922a052ff43fb0c88d45c323",
+    "assets/character-v2/english-blush-v2.png": "f22006d4318ed279527136378c4849657b8c31dc08d0f58b848d83bce10674de"
+  },
+  "parts": {
+    "default_Body": {
+      "bone": "body",
+      "file": "assets/character-v2/body-default.png",
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "flip": false,
+      "left": 0,
+      "top": 0,
+      "width": 1024,
+      "height": 1536,
+      "active": true,
+      "rgba": "2c8567a84d249c30c75e0dadc3261fda77b73d3c5a8717d94c24c7eb1f4118ed"
+    },
+    "idle_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/contempt.png",
+      "sourceRect": [
+        130,
+        988,
+        260,
+        227
+      ],
+      "flip": false,
+      "left": 316,
+      "top": 394,
+      "width": 374,
+      "height": 326,
+      "active": true,
+      "rgba": "6252e784ae3f17c4568f0b9d725f57924b9632ffc9bcfb819d1964aa0ada9512"
+    },
+    "idle_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/idle-v2.png",
+      "sourceRect": [
+        677,
+        94,
+        172,
+        237
+      ],
+      "flip": false,
+      "left": 319,
+      "top": 82,
+      "width": 348,
+      "height": 480,
+      "active": true,
+      "rgba": "2a37150dcb81b326cd328f3057fbb86b271270f2d09cc4b177d83c99b0b47bba"
+    },
+    "idle_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/idle-v2.png",
+      "sourceRect": [
+        748,
+        1025.2742616033756,
+        31,
+        20.08438818565401
+      ],
+      "left": 462,
+      "top": 213,
+      "width": 64,
+      "height": 42,
+      "active": false,
+      "rgba": "d0f787b37f0a996d5b4aaa4312c2532661a6cdca56db799f3034f043940c9f5e"
+    },
+    "idle_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/idle-v2.png",
+      "sourceRect": [
+        786,
+        1033.308016877637,
+        23,
+        17.071729957805907
+      ],
+      "left": 539,
+      "top": 229,
+      "width": 48,
+      "height": 36,
+      "active": false,
+      "rgba": "9840d1b8bc083b4b46ec8b004c94a152a8fd484b57b516d08908ebd112893e44"
+    },
+    "question_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/question.png",
+      "sourceRect": [
+        126,
+        802,
+        159,
+        297
+      ],
+      "flip": false,
+      "left": 172,
+      "top": 22,
+      "width": 270,
+      "height": 504,
+      "active": false,
+      "rgba": "a14bff0cc91a07bd9654f9c05208d34c6b66840b10c6d2fe71630380c83e3353"
+    },
+    "question_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/question-v2.png",
+      "sourceRect": [
+        677,
+        46,
+        177,
+        283
+      ],
+      "flip": false,
+      "left": 344,
+      "top": 82,
+      "width": 300,
+      "height": 480,
+      "active": false,
+      "rgba": "3620fc2736005a319051bd44ff2108e7c8b7517885c4b802f3702738a28022d2"
+    },
+    "question_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/question-v2.png",
+      "sourceRect": [
+        757,
+        1075.268551236749,
+        33,
+        21.074204946996467
+      ],
+      "left": 479,
+      "top": 210,
+      "width": 57,
+      "height": 37,
+      "active": false,
+      "rgba": "c6c6d4a330089db9c8de21ec13caca4276363ad0290bc27c95781b4f9531acb0"
+    },
+    "question_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/question-v2.png",
+      "sourceRect": [
+        801,
+        1084.3003533568904,
+        24,
+        18.063604240282686
+      ],
+      "left": 554,
+      "top": 226,
+      "width": 41,
+      "height": 31,
+      "active": false,
+      "rgba": "0e6d35d1922f0924a72f90431b9557747b5f5ca98dca8a589c0878259cd0e106"
+    },
+    "sigh_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/sigh-v2.png",
+      "sourceRect": [
+        188,
+        862,
+        176,
+        226
+      ],
+      "flip": false,
+      "left": 340,
+      "top": 260,
+      "width": 300,
+      "height": 386,
+      "active": false,
+      "rgba": "54e36929000e097b577314a32203f8c04cadc76f9bffcd5cf2aaffc1bd410df9"
+    },
+    "sigh_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/sigh-v2.png",
+      "sourceRect": [
+        666,
+        815,
+        158,
+        230
+      ],
+      "flip": false,
+      "left": 328,
+      "top": 82,
+      "width": 331,
+      "height": 480,
+      "active": false,
+      "rgba": "71e6099538da9cd630f0f266b6765a4613196a172bdcfb8729d8f96d9ee43951"
+    },
+    "contempt_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/contempt.png",
+      "sourceRect": [
+        130,
+        988,
+        260,
+        227
+      ],
+      "flip": false,
+      "left": 316,
+      "top": 394,
+      "width": 374,
+      "height": 326,
+      "active": false,
+      "rgba": "6252e784ae3f17c4568f0b9d725f57924b9632ffc9bcfb819d1964aa0ada9512"
+    },
+    "contempt_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/contempt-v2.png",
+      "sourceRect": [
+        650,
+        76,
+        172,
+        251
+      ],
+      "flip": false,
+      "left": 329,
+      "top": 82,
+      "width": 329,
+      "height": 480,
+      "active": false,
+      "rgba": "0eaca23de1876faf04599d99cfb9588dc956c41ebe0f6606952cbc751e4003a2"
+    },
+    "contempt_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/contempt-v2.png",
+      "sourceRect": [
+        728,
+        1089,
+        32,
+        17
+      ],
+      "left": 478,
+      "top": 191,
+      "width": 62,
+      "height": 33,
+      "active": false,
+      "rgba": "ecfff8dfbd11f0da27580aaf38ee3a0e0b3c77305bd0b1d2466593f33591079a"
+    },
+    "contempt_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/contempt-v2.png",
+      "sourceRect": [
+        766,
+        1101,
+        24,
+        16
+      ],
+      "left": 550,
+      "top": 213,
+      "width": 47,
+      "height": 32,
+      "active": false,
+      "rgba": "2775148949c2952fa10c84d6b0e1aea551846ab443e54319b24f6abf74af6a0a"
+    },
+    "ignore_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/contempt.png",
+      "sourceRect": [
+        130,
+        988,
+        260,
+        227
+      ],
+      "flip": false,
+      "left": 316,
+      "top": 394,
+      "width": 374,
+      "height": 326,
+      "active": false,
+      "rgba": "6252e784ae3f17c4568f0b9d725f57924b9632ffc9bcfb819d1964aa0ada9512"
+    },
+    "ignore_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/ignore-v2.png",
+      "sourceRect": [
+        692,
+        80,
+        194,
+        288
+      ],
+      "flip": false,
+      "left": 332,
+      "top": 82,
+      "width": 323,
+      "height": 480,
+      "active": false,
+      "rgba": "90379a842ffe505b3ea4d2aed7d4c795827963af39fbc16382fae88e3866c187"
+    },
+    "ignore_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/ignore-v2.png",
+      "sourceRect": [
+        809.2474226804123,
+        1072.625,
+        39.28865979381443,
+        23.375
+      ],
+      "left": 500,
+      "top": 200,
+      "width": 62,
+      "height": 37,
+      "active": false,
+      "rgba": "4bd34d6587534c45101b0a6df3b56a0b267f35a42b90fffbf7d98893400acca7"
+    },
+    "ignore_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/ignore-v2.png",
+      "sourceRect": [
+        851.7216494845361,
+        1083.25,
+        21.237113402061855,
+        21.25
+      ],
+      "left": 568,
+      "top": 218,
+      "width": 34,
+      "height": 34,
+      "active": false,
+      "rgba": "6ca53780fbbffbe422260a60c6183d7ed6a893df6be9a8fcb048776f8eec6f30"
+    },
+    "correct_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/correct.png",
+      "sourceRect": [
+        145,
+        902,
+        253,
+        264
+      ],
+      "flip": false,
+      "left": 350,
+      "top": 320,
+      "width": 360,
+      "height": 376,
+      "active": false,
+      "rgba": "796debbe27d1cffb19b94a8beecd2c40e334f96fe97ceaeb1c517973f296dfd4"
+    },
+    "correct_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/correct-v2.png",
+      "sourceRect": [
+        660,
+        125,
+        179,
+        274
+      ],
+      "flip": false,
+      "left": 337,
+      "top": 82,
+      "width": 314,
+      "height": 480,
+      "active": false,
+      "rgba": "18a5d62d3be204c5c8a8f9bff1b43ce848f7751b6e2e66aa8a82db5442c91c7c"
+    },
+    "correct_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/correct-v2.png",
+      "sourceRect": [
+        738,
+        1157,
+        31,
+        20
+      ],
+      "left": 473,
+      "top": 211,
+      "width": 56,
+      "height": 36,
+      "active": false,
+      "rgba": "8559b59fdddb1e6c9af076f87bc2b17e834b43fa8feb8a880a8c093df67aba71"
+    },
+    "correct_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/correct-v2.png",
+      "sourceRect": [
+        780,
+        1167,
+        23,
+        19
+      ],
+      "left": 547,
+      "top": 229,
+      "width": 41,
+      "height": 34,
+      "active": false,
+      "rgba": "83cfd0bb1d28479c21adcb22bd8935e5401bd2c20f2cb8854735a8c8ffeeef7d"
+    },
+    "encourage_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/correct.png",
+      "sourceRect": [
+        145,
+        902,
+        253,
+        264
+      ],
+      "flip": false,
+      "left": 350,
+      "top": 320,
+      "width": 360,
+      "height": 376,
+      "active": false,
+      "rgba": "796debbe27d1cffb19b94a8beecd2c40e334f96fe97ceaeb1c517973f296dfd4"
+    },
+    "encourage_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/encourage-v2.png",
+      "sourceRect": [
+        683,
+        55,
+        165,
+        225
+      ],
+      "flip": false,
+      "left": 317,
+      "top": 82,
+      "width": 352,
+      "height": 480,
+      "active": false,
+      "rgba": "cc4255ee2a257b7f33e0079122deda36db17d7ad5602d332e9f1155be2790244"
+    },
+    "encourage_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/encourage-v2.png",
+      "sourceRect": [
+        758,
+        986.7733333333333,
+        26,
+        17.226666666666667
+      ],
+      "left": 477,
+      "top": 203,
+      "width": 56,
+      "height": 37,
+      "active": false,
+      "rgba": "2d9ac51db4cf5402410f54efbda18e55b1e384ad6b86a1b439d016081a8f4bce"
+    },
+    "encourage_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/encourage-v2.png",
+      "sourceRect": [
+        789,
+        997.92,
+        19,
+        15.2
+      ],
+      "left": 543,
+      "top": 227,
+      "width": 41,
+      "height": 33,
+      "active": false,
+      "rgba": "267004e5027a87ff217ed11a26dce6e4ece27058055e0042979fcd2445ea8c38"
+    },
+    "blush_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/contempt.png",
+      "sourceRect": [
+        130,
+        988,
+        260,
+        227
+      ],
+      "flip": false,
+      "left": 316,
+      "top": 394,
+      "width": 374,
+      "height": 326,
+      "active": false,
+      "rgba": "6252e784ae3f17c4568f0b9d725f57924b9632ffc9bcfb819d1964aa0ada9512"
+    },
+    "blush_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/blush-v2.png",
+      "sourceRect": [
+        686,
+        60,
+        173,
+        259
+      ],
+      "flip": false,
+      "left": 333,
+      "top": 82,
+      "width": 321,
+      "height": 480,
+      "active": false,
+      "rgba": "fcb38efa7a355fd2996d11acd7192024f4580694b54754e2d43bd8fd9a47869c"
+    },
+    "blush_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/blush-v2.png",
+      "sourceRect": [
+        766,
+        1014.2972972972973,
+        32,
+        21.08108108108108
+      ],
+      "left": 481,
+      "top": 224,
+      "width": 60,
+      "height": 40,
+      "active": false,
+      "rgba": "09081c3bb1f84cbf7aa4bd96d5258a93a37a4938608c6f6c5e33b3d9cc76bdc3"
+    },
+    "blush_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/blush-v2.png",
+      "sourceRect": [
+        805,
+        1025.3397683397684,
+        23,
+        17.065637065637066
+      ],
+      "left": 553,
+      "top": 245,
+      "width": 44,
+      "height": 32,
+      "active": false,
+      "rgba": "3c34ad4f5ae592f3e5cbf218b2521a237ac94a27dbe41c9e1a66aab92bb74d05"
+    },
+    "history_Body": {
+      "bone": "body",
+      "file": "assets/character-v2/body-history.png",
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "flip": false,
+      "left": 26,
+      "top": 66,
+      "width": 973,
+      "height": 1459,
+      "active": false,
+      "rgba": "c6e73890fc6f0ebf4120b368fd3e3fcfc20c9b7c362ea74a9ec18d1de170559c"
+    },
+    "history-idle_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/history-idle.png",
+      "sourceRect": [
+        186,
+        941,
+        206,
+        253
+      ],
+      "flip": true,
+      "left": 357,
+      "top": 324,
+      "width": 288,
+      "height": 354,
+      "active": false,
+      "rgba": "bbbb20dc118fe977bea1f4504d1a95232f50e5171b94271ec7999b173e2174dc"
+    },
+    "history-idle_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/history-idle-v2.png",
+      "sourceRect": [
+        693,
+        62,
+        152,
+        209
+      ],
+      "flip": false,
+      "left": 316,
+      "top": 28,
+      "width": 349,
+      "height": 460,
+      "active": false,
+      "rgba": "7b44669fcad052e23770aba8eed22876e00bc6ad268e13afed52c2fe411037ed"
+    },
+    "history-idle_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/history-idle-v2.png",
+      "sourceRect": [
+        755,
+        950,
+        25,
+        17
+      ],
+      "left": 458,
+      "top": 151,
+      "width": 58,
+      "height": 38,
+      "active": false,
+      "rgba": "b39f2e978c943eafb62432485611cb4178d35080ef2efcc0b49ccfdf7da6a48f"
+    },
+    "history-idle_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/history-idle-v2.png",
+      "sourceRect": [
+        789,
+        956,
+        21,
+        16
+      ],
+      "left": 536,
+      "top": 164,
+      "width": 49,
+      "height": 36,
+      "active": false,
+      "rgba": "b4a4337c27f3212d70ba3e1bd325b7547480370d1d2b84a62e5c0e7060fe0976"
+    },
+    "history-blush_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/history-idle.png",
+      "sourceRect": [
+        186,
+        941,
+        206,
+        253
+      ],
+      "flip": true,
+      "left": 357,
+      "top": 324,
+      "width": 288,
+      "height": 354,
+      "active": false,
+      "rgba": "bbbb20dc118fe977bea1f4504d1a95232f50e5171b94271ec7999b173e2174dc"
+    },
+    "history-blush_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/history-blush-v2.png",
+      "sourceRect": [
+        689,
+        82,
+        152,
+        231
+      ],
+      "flip": false,
+      "left": 333,
+      "top": 28,
+      "width": 316,
+      "height": 460,
+      "active": false,
+      "rgba": "e2cf56361eac0ead52edf41e6d57d6ed07cc85c57c9ebb6d8684205bc7f93651"
+    },
+    "history-blush_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/history-blush-v2.png",
+      "sourceRect": [
+        758.5394736842105,
+        980.2857142857143,
+        27.81578947368421,
+        18.07792207792208
+      ],
+      "left": 478,
+      "top": 159,
+      "width": 59,
+      "height": 37,
+      "active": false,
+      "rgba": "a34d1e1abf9b7c83bd9d95ada3ff764896b4dcad9c704412eafe1127ac649535"
+    },
+    "history-blush_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/history-blush-v2.png",
+      "sourceRect": [
+        791.3223684210526,
+        991.3333333333334,
+        20.861842105263158,
+        15.064935064935066
+      ],
+      "left": 547,
+      "top": 181,
+      "width": 44,
+      "height": 31,
+      "active": false,
+      "rgba": "bf0ebb1d8ff9ea3a082a9d598c792b530560b8abead565a989564833d4d930fe"
+    },
+    "english_Body": {
+      "bone": "body",
+      "file": "assets/character-v2/body-english.png",
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "flip": false,
+      "left": 0,
+      "top": 0,
+      "width": 1024,
+      "height": 1536,
+      "active": false,
+      "rgba": "287defaa629045cd7d8e7d0b5da27efd62c6387ea8a4264bede13781641718e9"
+    },
+    "english-idle_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/english-idle.png",
+      "sourceRect": [
+        155,
+        981,
+        255,
+        246
+      ],
+      "flip": false,
+      "left": 368,
+      "top": 406,
+      "width": 368,
+      "height": 354,
+      "active": false,
+      "rgba": "eb62a0f51c4358b5194dc3c689290a9e55179c94eb3496caf3d0b0f19b610cce"
+    },
+    "english-idle_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/english-idle-v2.png",
+      "sourceRect": [
+        685,
+        81,
+        155,
+        245
+      ],
+      "flip": false,
+      "left": 342,
+      "top": 62,
+      "width": 304,
+      "height": 480,
+      "active": false,
+      "rgba": "22d7e9fd677df3d25097e963259ff07c38c35672b3d940db079f744867f152dc"
+    },
+    "english-idle_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/english-idle-v2.png",
+      "sourceRect": [
+        750,
+        1140.7183673469387,
+        30,
+        18.922448979591838
+      ],
+      "left": 469,
+      "top": 195,
+      "width": 60,
+      "height": 38,
+      "active": false,
+      "rgba": "ac815d3bbd51590ac51b8bcfd1f266f44b1eee618bd76a377e35f3063f520ad2"
+    },
+    "english-idle_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/english-idle-v2.png",
+      "sourceRect": [
+        790,
+        1149.6816326530611,
+        22,
+        16.930612244897958
+      ],
+      "left": 547,
+      "top": 212,
+      "width": 45,
+      "height": 35,
+      "active": false,
+      "rgba": "37b015284e2afb2ac101130fbe72d181cf9417fa3dd4ca4f02fa36f557078884"
+    },
+    "english-blush_Arm": {
+      "bone": "shoulder",
+      "file": "assets/character-v2/english-idle.png",
+      "sourceRect": [
+        155,
+        981,
+        255,
+        246
+      ],
+      "flip": false,
+      "left": 368,
+      "top": 406,
+      "width": 368,
+      "height": 354,
+      "active": false,
+      "rgba": "eb62a0f51c4358b5194dc3c689290a9e55179c94eb3496caf3d0b0f19b610cce"
+    },
+    "english-blush_Head": {
+      "bone": "head",
+      "file": "assets/character-v2/english-blush-v2.png",
+      "sourceRect": [
+        650,
+        104,
+        197,
+        287
+      ],
+      "flip": false,
+      "left": 329,
+      "top": 62,
+      "width": 329,
+      "height": 480,
+      "active": false,
+      "rgba": "cbd8ae4e199e47f71f6628769a4e7d5e52e03addf001bd3c2d46718c69c601b2"
+    },
+    "english-blush_LidR": {
+      "bone": "head",
+      "parameter": "ParamEyeROpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/english-blush-v2.png",
+      "sourceRect": [
+        735.4314720812183,
+        1123.2752613240418,
+        34.17258883248731,
+        22.076655052264808
+      ],
+      "left": 470,
+      "top": 194,
+      "width": 58,
+      "height": 37,
+      "active": false,
+      "rgba": "d7bdc431b2cb8c76435c1f586b695cf8544207596ff5cf36c5a80429dd4b6974"
+    },
+    "english-blush_LidL": {
+      "bone": "head",
+      "parameter": "ParamEyeLOpen",
+      "opacityAtMin": 1,
+      "opacityAtMax": 0,
+      "file": "assets/character-v2/english-blush-v2.png",
+      "sourceRect": [
+        776.6395939086294,
+        1135.3170731707316,
+        24.121827411167512,
+        19.066202090592334
+      ],
+      "left": 539,
+      "top": 214,
+      "width": 41,
+      "height": 32,
+      "active": false,
+      "rgba": "3621426b24ee995046f466531980c3abca0548423db6b40db13005f2b7595f9f"
+    }
+  }
+}

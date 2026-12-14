@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#182337">
+    <title>시연과 해린의 표정과 몸짓</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./preview.css">
+  </head>
+  <body>
+    <main>
+      <section class="scene" aria-label="캐릭터 동작 미리보기">
+        <div class="frame" id="frame"></div>
+        <button id="zoom" aria-pressed="false" aria-label="상반신 확대">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.8"></circle><path d="M15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6" id="magnifier"></path>
+          </svg>
+        </button>
+        <div class="dialogue" aria-live="polite" aria-atomic="true">
+          <b id="caption"></b>
+          <p id="line"></p>
+        </div>
+      </section>
+      <section class="folio" aria-labelledby="title">
+        <header>
+          <h1 id="title"><img src="/favicon.svg" width="36" height="36" alt="">표정과 몸짓</h1>
+          <div class="actors" role="group" aria-label="캐릭터 선택">
+            <button type="button" data-actor="siyeon" aria-pressed="true">시연</button>
+            <button type="button" data-actor="haerin" aria-pressed="false">해린</button>
+          </div>
+        </header>
+        <div id="poses"></div>
+        <div class="controls">
+          <button type="button" id="bones" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 15 4.5-8m4.5 0 4 5m-1 4-5 3"></path>
+              <circle cx="4" cy="17" r="2"></circle><circle cx="11.5" cy="5" r="2.5"></circle>
+              <circle cx="19" cy="14" r="2.2"></circle><circle cx="10" cy="20" r="2"></circle>
+            </svg>본 표시
+          </button>
+          <button type="button" id="pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" id="pause-icon"></path></svg>
+            <span>일시정지</span>
+          </button>
+          <button type="button" id="replay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"></path></svg>다시 보기
+          </button>
+        </div>
+        <p class="motion-note" hidden>기기의 동작 줄이기 설정에 따라 표정만 전환합니다.</p>
+      </section>
+    </main>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>

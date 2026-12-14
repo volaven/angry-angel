@@ -1,0 +1,38 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.volaven.angryangel'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.volaven.angryangel'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources { noCompress += ['webp', 'woff2', 'pdf'] }
+}
+
+// Use the same Vite output as the web build. Do not include the web service
+// worker: the APK is already offline and is updated as a single unit.
+def web = rootProject.layout.projectDirectory.dir('../dist')
+def output = layout.buildDirectory.dir('generated/siyeonAssets')
+def checkWeb = tasks.register('checkWeb') {
+    doLast {
+        if (!web.file('index.html').asFile.isFile()) {
+            throw new GradleException('Build the web application first with npm run build.')
+        }
+    }
+}
+def bundled = tasks.register('bundleWeb', Sync) {
+    dependsOn checkWeb
+    from web
+    exclude 'sw.js', 'audio/**', 'voice-review.html', '**/*.map'
+    into output
+}
+android.sourceSets.main.assets.srcDir(output)
+tasks.named('preBuild').configure { dependsOn bundled }

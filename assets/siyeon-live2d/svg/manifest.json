@@ -1,0 +1,982 @@
+{
+  "sourceCommit": "3a9a51396ef904f72899bd400eab1ce732733e6d",
+  "canvas": [
+    512,
+    768
+  ],
+  "files": {
+    "default_Body": {
+      "paths": 946,
+      "source": "assets/character-v2/body-default.png",
+      "svgSha256": "83650828be65ec6bfec81e4b31694c82944b9a26bd69d447e1e41bf5a3a96487",
+      "textureSha256": "8957be4fdbef972916720900d908b096dee4c516025b20ef62440bcf97e0b9cc"
+    },
+    "idle_Arm": {
+      "paths": 386,
+      "source": "assets/character-v2/contempt.png",
+      "svgSha256": "4d9f719d18906567a5ddce1a18e5877664dc198e9b73942a1d47995b1227375c",
+      "textureSha256": "bc135866ffb71eb48dca076866bfbd881b20d456262d104867240569aec7343c"
+    },
+    "idle_Head": {
+      "paths": 3551,
+      "source": "assets/character-v2/idle-v2.png",
+      "svgSha256": "1231f355ba2600eca3f44c7d4a065d823c1ff9da92f4017d7ce09a21babfa0d7",
+      "textureSha256": "37de63b5ead8ebe31743e5e3ff189806c9a4d3791059a09983dab88cde45af96"
+    },
+    "idle_LidR": {
+      "paths": 157,
+      "source": "assets/character-v2/idle-v2.png",
+      "svgSha256": "e183773ea471ed12d954272f52233fe9996569e0fb621195039d8da3e302a070",
+      "textureSha256": "b65c3e2dfb873cb05d2f4c54aaf8b0a3a90e7cd715d406ccfb9510986d98cbeb"
+    },
+    "idle_LidL": {
+      "paths": 136,
+      "source": "assets/character-v2/idle-v2.png",
+      "svgSha256": "39bd5e740424ba04d495f3ac3acc7f8f13e4f273625066bb6a353b8cfea57522",
+      "textureSha256": "9fbea9e4df27920a61576474ef6b55d4f35eaaa7625c4937b76b6f9ff6c21297"
+    },
+    "question_Arm": {
+      "paths": 723,
+      "source": "assets/character-v2/question.png",
+      "svgSha256": "43abf487017171a4b9182552175dfa8c1d151d2d8be91828461759f618fa9ff6",
+      "textureSha256": "caae4c0dd6298f50b38af4f873bf1c54170692d3d6a873f0f6eb325dd6123685"
+    },
+    "question_Head": {
+      "paths": 3289,
+      "source": "assets/character-v2/question-v2.png",
+      "svgSha256": "999f12a2b5686c8ed86a2a51b270f98f1097489b107bcfa8bf581acecfb5162e",
+      "textureSha256": "7d12ce48bd69a96344f37d03343b82295905083e7764e4ccdee6e53d038637d3"
+    },
+    "question_LidR": {
+      "paths": 126,
+      "source": "assets/character-v2/question-v2.png",
+      "svgSha256": "89794ec5258eab83f4ed729cf80487a741bc935ab374e8a998cf384a46a62632",
+      "textureSha256": "55b3ff3f92860aef4f81b3f020448cafdf334ef50391d637a84450826fbb4681"
+    },
+    "question_LidL": {
+      "paths": 90,
+      "source": "assets/character-v2/question-v2.png",
+      "svgSha256": "51a198f04864ec1bf9f8f23b0d1b8f3ba37481d7473847f1dcdd21d0cba30745",
+      "textureSha256": "f38d8d446d41b43b8460bb2cdb3341a064ec6c087b7ebcc84997696761c3e5d6"
+    },
+    "sigh_Arm": {
+      "paths": 620,
+      "source": "assets/character-v2/sigh-v2.png",
+      "svgSha256": "35a8f4decc42fccb2483a1b0c2e62799ad19fcf81cc8401d4d18681132f07c8c",
+      "textureSha256": "90720df2fe8805a9560aac564dff5afedb6e5a1e24aefcdc66dda8906f089aea"
+    },
+    "sigh_Head": {
+      "paths": 2907,
+      "source": "assets/character-v2/sigh-v2.png",
+      "svgSha256": "bc00c61413d52f548bb91237197567bf801dd63aea503d4c8ae9d5c1e27b8ce4",
+      "textureSha256": "83e4ee7a1e1e593847a28b94c36950ed6b72873a5bf171d334a3d687d41b3517"
+    },
+    "contempt_Head": {
+      "paths": 3598,
+      "source": "assets/character-v2/contempt-v2.png",
+      "svgSha256": "3a718e35e4bf93e0b77ef3ba138035f57fbc6f0b59d524bf1bb6e51d8b498f9b",
+      "textureSha256": "332480c94c73c966bdef7b1fbd114baba1267fb2dd2b7b57f03b67dd9f56e4b3"
+    },
+    "contempt_LidR": {
+      "paths": 107,
+      "source": "assets/character-v2/contempt-v2.png",
+      "svgSha256": "5c780af596d51167b023e26b786bb621bbcc0f40f1025d7c84b145f69c4dc38f",
+      "textureSha256": "a1a3ac37f619b8f71cc06a1932e7b48668d37dfd56b547cb9c22e376b04c288c"
+    },
+    "contempt_LidL": {
+      "paths": 95,
+      "source": "assets/character-v2/contempt-v2.png",
+      "svgSha256": "2abe5cf1f1c1e15a506839ed45a779a65350ffc71456c586fae7f4af07b8e0dc",
+      "textureSha256": "47de7ac6bf10fbb3c70f3fee7077e9f3f36f3d8abd6cc06212b5cdb2be31d9e2"
+    },
+    "ignore_Head": {
+      "paths": 3380,
+      "source": "assets/character-v2/ignore-v2.png",
+      "svgSha256": "5c227bdedfb0eaf85c045cd81127d54c6e0a94177592c3183628c7731d84a560",
+      "textureSha256": "89fa9c29b1c34dad97a8a47f60588985d21d56d4dee944d4f2b90c5bc8bf1336"
+    },
+    "ignore_LidR": {
+      "paths": 116,
+      "source": "assets/character-v2/ignore-v2.png",
+      "svgSha256": "162aa60ab029b9eef63561228ee0f59085e8137f598484d9c653b08e8786f54a",
+      "textureSha256": "d66c3c489f1356ab11839c80b8b510d8b96257a96f43e4c0fe737da1e3d48acf"
+    },
+    "ignore_LidL": {
+      "paths": 94,
+      "source": "assets/character-v2/ignore-v2.png",
+      "svgSha256": "4d7b3b90332255a18a654e1b23fb7d76bb13d68e18422d70f81c84a11671a4e1",
+      "textureSha256": "9bd2cea58f4ff3e902f360d0b77a5e5fc8f670599deb50e4d1f85b413e2a0479"
+    },
+    "correct_Arm": {
+      "paths": 651,
+      "source": "assets/character-v2/correct.png",
+      "svgSha256": "c0e8afaf726c4ef473574e5422db5ed7280bf0fbc6598d115244c66ca90246a4",
+      "textureSha256": "b09ea981eb9e8765e6bdfca605bbb6c58a99618d2fcfa555857d6e8f98d819d7"
+    },
+    "correct_Head": {
+      "paths": 3185,
+      "source": "assets/character-v2/correct-v2.png",
+      "svgSha256": "0a431c780a2348f211f31c7205d4aed6b9b1e56f58f7ffb7c51a957bda40b387",
+      "textureSha256": "edf4e3d0adb75cffb3f2caa72061cc351684e018d7188afefffef73886177118"
+    },
+    "correct_LidR": {
+      "paths": 127,
+      "source": "assets/character-v2/correct-v2.png",
+      "svgSha256": "1b1d421bac24d822dc9925c2ca5ec74632d480dc5ba7078af8a7dc32fd0a4646",
+      "textureSha256": "3519f7aab4cf670b761c7b4f3d305b43961b35a5106a76838a5f66711fcbf3c4"
+    },
+    "correct_LidL": {
+      "paths": 113,
+      "source": "assets/character-v2/correct-v2.png",
+      "svgSha256": "d3a41eead93e1998e435ef52b7e78e5c88c380ddd0513571119926aede3af4da",
+      "textureSha256": "4bdbdec2ea2997491c831d79d09d59ff6708159e08b6babc31efad06156eefc1"
+    },
+    "encourage_Head": {
+      "paths": 3109,
+      "source": "assets/character-v2/encourage-v2.png",
+      "svgSha256": "04199f28621dee375767daf793d7f2e43139894215f04db77972782a8dbeb695",
+      "textureSha256": "6ee0538876fa33ea9463029d58392c7c604048251c8975334b83c42262110b16"
+    },
+    "encourage_LidR": {
+      "paths": 115,
+      "source": "assets/character-v2/encourage-v2.png",
+      "svgSha256": "07954b7c68ed54cb104bf82bc88b7eb1e403fd7f7f57dc17841dc5653e5e5b54",
+      "textureSha256": "d107ccad61ac2b66b4889d89ae8478d8c740bd573b6504d5f660c0c38777d3e4"
+    },
+    "encourage_LidL": {
+      "paths": 98,
+      "source": "assets/character-v2/encourage-v2.png",
+      "svgSha256": "b6aca175422805806f606817f150337df331dfff809da2dd40a9be234a21989c",
+      "textureSha256": "860ec354f7c9244e1efe02c66a40bbc0d0668f45df9b4c43bb54d95cdc9d6470"
+    },
+    "blush_Head": {
+      "paths": 3548,
+      "source": "assets/character-v2/blush-v2.png",
+      "svgSha256": "ba8d8003caa68debaa6f52452b6ee8b34d8f2d2883ed78e879b7eec9956c28ca",
+      "textureSha256": "902372af8812fc635a1a3862fe297333e615fac32c6acc2ccf30595e3f4c321c"
+    },
+    "blush_LidR": {
+      "paths": 126,
+      "source": "assets/character-v2/blush-v2.png",
+      "svgSha256": "63a9522e5516ea8ec46f0b3348a8fa2ff364b223a4f25cdf0c6d1d44b2fc8971",
+      "textureSha256": "57caa764a97789bf7f92c0adbd49a37ebe980730eb37f26626a593a01261d93b"
+    },
+    "blush_LidL": {
+      "paths": 110,
+      "source": "assets/character-v2/blush-v2.png",
+      "svgSha256": "48c1cc230dccd1c10998924910fe28d20e124619fe3bc6c738e501b3e2d91958",
+      "textureSha256": "0b8f43f805f974555b595c2878d7409adc7e1b0c2bed1c4d7b5e3810e214cb38"
+    },
+    "history_Body": {
+      "paths": 1278,
+      "source": "assets/character-v2/body-history.png",
+      "svgSha256": "54e5cb3ecb5a6a07151652418f406433feb15584df81ee7001df077dd3455877",
+      "textureSha256": "4476440cbb804a8c565a49bfcf0eb0b1e2b87e6c65a4dc9169c684cb1cf85280"
+    },
+    "history-idle_Arm": {
+      "paths": 979,
+      "source": "assets/character-v2/history-idle.png",
+      "svgSha256": "563d36ee5461f17f48003a0cb73adad7c21d751bfabf3febe681abfa8a85785c",
+      "textureSha256": "754181ec5ea558adedea6956d7ef5d1fc45ec0f1e9dd53730e4dc92c290c2be8"
+    },
+    "history-idle_Head": {
+      "paths": 3211,
+      "source": "assets/character-v2/history-idle-v2.png",
+      "svgSha256": "edce4eb7c1823c0f28f9fb5170e6c73a04e31107a9d34ff8a0ee9f25eb4c3c89",
+      "textureSha256": "ccb488a8a0bb48bfa954980bdc2025156e4809a271256cb02ed8175ab957d3b9"
+    },
+    "history-idle_LidR": {
+      "paths": 113,
+      "source": "assets/character-v2/history-idle-v2.png",
+      "svgSha256": "ee893ef52238fdc6a58113d5658af1578861bbc5bad16b4df0f2f31f34648c44",
+      "textureSha256": "969dced1df584998d2906b878a71f17252f8b21de6c03e39ea27397be874fddb"
+    },
+    "history-idle_LidL": {
+      "paths": 126,
+      "source": "assets/character-v2/history-idle-v2.png",
+      "svgSha256": "c2c8d445ebbf474b8d1de98583b92f2ac6f61ff98e3a10789ad0d43bc9f79909",
+      "textureSha256": "9ab2cfd6d6a104c836d89b2b2ca6839c1d14fec3d645f06b6d48428cc87a91ac"
+    },
+    "history-blush_Head": {
+      "paths": 3100,
+      "source": "assets/character-v2/history-blush-v2.png",
+      "svgSha256": "59d1d9a9e11becf6f3168ca934676b049a22291f86e3940735698dc0b06c218a",
+      "textureSha256": "c144a68749308f1ece3c2b76d63beb63eb30db253ea025247895fab94646f3eb"
+    },
+    "history-blush_LidR": {
+      "paths": 144,
+      "source": "assets/character-v2/history-blush-v2.png",
+      "svgSha256": "90fd915fadc299b535d29c22ef2e48b73e21cc2b6908daf95b094a5535978b0a",
+      "textureSha256": "9784f60240447825f6c0b35366fe024fcff81a79db941024c3cb596d57e7e4b5"
+    },
+    "history-blush_LidL": {
+      "paths": 93,
+      "source": "assets/character-v2/history-blush-v2.png",
+      "svgSha256": "131188d7e4aedf1ecb2b33691a79d66ef4c76a99b3cf42a0e710a03579fe84d7",
+      "textureSha256": "bee644d07009f804fc23a69e8276fc01dc8f6301d07cf74b28f68521b70ba0e2"
+    },
+    "english_Body": {
+      "paths": 2051,
+      "source": "assets/character-v2/body-english.png",
+      "svgSha256": "7c084646126a4a0218d7faa3be263a1df97f8db0e1d9045d352790226f142bfa",
+      "textureSha256": "3eec2dd673324ba0988248372010d9283e5a013a1c64c88674ad4e71a82accd9"
+    },
+    "english-idle_Arm": {
+      "paths": 452,
+      "source": "assets/character-v2/english-idle.png",
+      "svgSha256": "365148da9faadc076f72b5e1478f1968b79d8123bcd6384e5dd0338cf7f201f3",
+      "textureSha256": "c6ab6b2a4e45cf022089882ea5703559b1c8995d4476bfd7584129084c8cd71b"
+    },
+    "english-idle_Head": {
+      "paths": 3265,
+      "source": "assets/character-v2/english-idle-v2.png",
+      "svgSha256": "267f0e398723fba2d8cf4e7c3db64095a412777f682c415297f7cc41f02997fb",
+      "textureSha256": "38234ce9b239138a444bc05ae416ac4ff4eb91dfcbe58b8f2ab0e784ba99d09d"
+    },
+    "english-idle_LidR": {
+      "paths": 129,
+      "source": "assets/character-v2/english-idle-v2.png",
+      "svgSha256": "9ddabde5f88ebbaf990e7afe722c379b4d146af83d54b165d0543f98b78752f4",
+      "textureSha256": "25f98cfc43fdaf9be6f1fc547f44b8c3843e95c3da94aeed1e680a7a02e922b3"
+    },
+    "english-idle_LidL": {
+      "paths": 99,
+      "source": "assets/character-v2/english-idle-v2.png",
+      "svgSha256": "a6c36ee975fe2df04e3599c9f54abf40a1635f99e851ca604eea55a7dea0ec56",
+      "textureSha256": "f4564328b0cb65fa0efaccb565893be6a26eada9f598a6d20169479b3973748b"
+    },
+    "english-blush_Head": {
+      "paths": 3280,
+      "source": "assets/character-v2/english-blush-v2.png",
+      "svgSha256": "8b49de59dba31716403314d1247dcc3208f025e669890c0df2a4b6fe7e10806b",
+      "textureSha256": "0fb542d314311698a0167683b8e64a811b0eabe84fbbe10533c15df1ae580be1"
+    },
+    "english-blush_LidR": {
+      "paths": 123,
+      "source": "assets/character-v2/english-blush-v2.png",
+      "svgSha256": "3787dcd54ce36c64bec23f9880a1dfb6c2f0b60257535738fd8cf76154a35268",
+      "textureSha256": "c562ae2c9001cc7ed26b73a18ac58d40a364c2fc6cb33dab63a61471a73cd981"
+    },
+    "english-blush_LidL": {
+      "paths": 113,
+      "source": "assets/character-v2/english-blush-v2.png",
+      "svgSha256": "05485411fb3fc6a7f2b488c2526d49a0a60eeeeb9bc593088a16bd9f678224ca",
+      "textureSha256": "f4065ce31a380a0202b55f9e2fdf6fb130c2788d1be09e591db2f1b9a9b1da8e"
+    }
+  },
+  "poses": {
+    "idle": {
+      "body": {
+        "asset": "default_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "idle_Arm",
+        "rect": [
+          158,
+          197,
+          187,
+          163
+        ]
+      },
+      "head": {
+        "asset": "idle_Head",
+        "rect": [
+          159.5,
+          41,
+          174,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "idle_LidR",
+          "rect": [
+            231,
+            106.5,
+            32,
+            21
+          ]
+        },
+        {
+          "asset": "idle_LidL",
+          "rect": [
+            269.5,
+            114.5,
+            24,
+            18
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        317,
+        330
+      ]
+    },
+    "question": {
+      "body": {
+        "asset": "default_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "question_Arm",
+        "rect": [
+          86,
+          11,
+          135,
+          252
+        ]
+      },
+      "head": {
+        "asset": "question_Head",
+        "rect": [
+          172,
+          41,
+          150,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "question_LidR",
+          "rect": [
+            239.5,
+            105,
+            28.5,
+            18.5
+          ]
+        },
+        {
+          "asset": "question_LidL",
+          "rect": [
+            277,
+            113,
+            20.5,
+            15.5
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        115,
+        67
+      ]
+    },
+    "sigh": {
+      "body": {
+        "asset": "default_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "sigh_Arm",
+        "rect": [
+          170,
+          130,
+          150,
+          193
+        ]
+      },
+      "head": {
+        "asset": "sigh_Head",
+        "rect": [
+          164,
+          41,
+          165.5,
+          240
+        ]
+      },
+      "lids": [],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        282,
+        161
+      ]
+    },
+    "contempt": {
+      "body": {
+        "asset": "default_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "idle_Arm",
+        "rect": [
+          158,
+          197,
+          187,
+          163
+        ]
+      },
+      "head": {
+        "asset": "contempt_Head",
+        "rect": [
+          164.5,
+          41,
+          164.5,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "contempt_LidR",
+          "rect": [
+            239,
+            95.5,
+            31,
+            16.5
+          ]
+        },
+        {
+          "asset": "contempt_LidL",
+          "rect": [
+            275,
+            106.5,
+            23.5,
+            16
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        317,
+        330
+      ]
+    },
+    "ignore": {
+      "body": {
+        "asset": "default_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "idle_Arm",
+        "rect": [
+          158,
+          197,
+          187,
+          163
+        ]
+      },
+      "head": {
+        "asset": "ignore_Head",
+        "rect": [
+          166,
+          41,
+          161.5,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "ignore_LidR",
+          "rect": [
+            250,
+            100,
+            31,
+            18.5
+          ]
+        },
+        {
+          "asset": "ignore_LidL",
+          "rect": [
+            284,
+            109,
+            17,
+            17
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        317,
+        330
+      ]
+    },
+    "correct": {
+      "body": {
+        "asset": "default_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "correct_Arm",
+        "rect": [
+          175,
+          160,
+          180,
+          188
+        ]
+      },
+      "head": {
+        "asset": "correct_Head",
+        "rect": [
+          168.5,
+          41,
+          157,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "correct_LidR",
+          "rect": [
+            236.5,
+            105.5,
+            28,
+            18
+          ]
+        },
+        {
+          "asset": "correct_LidL",
+          "rect": [
+            273.5,
+            114.5,
+            20.5,
+            17
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        328,
+        182
+      ]
+    },
+    "encourage": {
+      "body": {
+        "asset": "default_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "correct_Arm",
+        "rect": [
+          175,
+          160,
+          180,
+          188
+        ]
+      },
+      "head": {
+        "asset": "encourage_Head",
+        "rect": [
+          158.5,
+          41,
+          176,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "encourage_LidR",
+          "rect": [
+            238.5,
+            101.5,
+            28,
+            18.5
+          ]
+        },
+        {
+          "asset": "encourage_LidL",
+          "rect": [
+            271.5,
+            113.5,
+            20.5,
+            16.5
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        328,
+        182
+      ]
+    },
+    "blush": {
+      "body": {
+        "asset": "default_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "idle_Arm",
+        "rect": [
+          158,
+          197,
+          187,
+          163
+        ]
+      },
+      "head": {
+        "asset": "blush_Head",
+        "rect": [
+          166.5,
+          41,
+          160.5,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "blush_LidR",
+          "rect": [
+            240.5,
+            112,
+            30,
+            20
+          ]
+        },
+        {
+          "asset": "blush_LidL",
+          "rect": [
+            276.5,
+            122.5,
+            22,
+            16
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        317,
+        330
+      ]
+    },
+    "history-idle": {
+      "body": {
+        "asset": "history_Body",
+        "rect": [
+          13,
+          33,
+          486.5,
+          729.5
+        ]
+      },
+      "arm": {
+        "asset": "history-idle_Arm",
+        "rect": [
+          178.5,
+          162,
+          144,
+          177
+        ]
+      },
+      "head": {
+        "asset": "history-idle_Head",
+        "rect": [
+          158,
+          14,
+          174.5,
+          230
+        ]
+      },
+      "lids": [
+        {
+          "asset": "history-idle_LidR",
+          "rect": [
+            229,
+            75.5,
+            29,
+            19
+          ]
+        },
+        {
+          "asset": "history-idle_LidL",
+          "rect": [
+            268,
+            82,
+            24.5,
+            18
+          ]
+        }
+      ],
+      "neck": [
+        246,
+        154
+      ],
+      "shoulder": [
+        302,
+        190
+      ],
+      "hand": [
+        181,
+        308
+      ]
+    },
+    "history-blush": {
+      "body": {
+        "asset": "history_Body",
+        "rect": [
+          13,
+          33,
+          486.5,
+          729.5
+        ]
+      },
+      "arm": {
+        "asset": "history-idle_Arm",
+        "rect": [
+          178.5,
+          162,
+          144,
+          177
+        ]
+      },
+      "head": {
+        "asset": "history-blush_Head",
+        "rect": [
+          166.5,
+          14,
+          158,
+          230
+        ]
+      },
+      "lids": [
+        {
+          "asset": "history-blush_LidR",
+          "rect": [
+            239,
+            79.5,
+            29.5,
+            18.5
+          ]
+        },
+        {
+          "asset": "history-blush_LidL",
+          "rect": [
+            273.5,
+            90.5,
+            22,
+            15.5
+          ]
+        }
+      ],
+      "neck": [
+        246,
+        154
+      ],
+      "shoulder": [
+        302,
+        190
+      ],
+      "hand": [
+        181,
+        308
+      ]
+    },
+    "english-idle": {
+      "body": {
+        "asset": "english_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "english-idle_Arm",
+        "rect": [
+          184,
+          203,
+          184,
+          177
+        ]
+      },
+      "head": {
+        "asset": "english-idle_Head",
+        "rect": [
+          171,
+          31,
+          152,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "english-idle_LidR",
+          "rect": [
+            234.5,
+            97.5,
+            30,
+            19
+          ]
+        },
+        {
+          "asset": "english-idle_LidL",
+          "rect": [
+            273.5,
+            106,
+            22.5,
+            17.5
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        346,
+        358
+      ]
+    },
+    "english-blush": {
+      "body": {
+        "asset": "english_Body",
+        "rect": [
+          0,
+          0,
+          512,
+          768
+        ]
+      },
+      "arm": {
+        "asset": "english-idle_Arm",
+        "rect": [
+          184,
+          203,
+          184,
+          177
+        ]
+      },
+      "head": {
+        "asset": "english-blush_Head",
+        "rect": [
+          164.5,
+          31,
+          164.5,
+          240
+        ]
+      },
+      "lids": [
+        {
+          "asset": "english-blush_LidR",
+          "rect": [
+            235,
+            97,
+            29,
+            18.5
+          ]
+        },
+        {
+          "asset": "english-blush_LidL",
+          "rect": [
+            269.5,
+            107,
+            20.5,
+            16
+          ]
+        }
+      ],
+      "neck": [
+        251,
+        177
+      ],
+      "shoulder": [
+        195,
+        223
+      ],
+      "hand": [
+        346,
+        358
+      ]
+    }
+  }
+}

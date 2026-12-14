@@ -3,7 +3,7 @@ export type Emotion='idle'|'question'|'sigh'|'contempt'|'ignore'|'correct'|'enco
 export interface ExamQuestion {id:string;year:number;book:string;subject:Subject;number:number;stem:string;choices:string[];answer:number;images:string[];source:string;sourcePage:number;answerSource:string;verified:boolean;explanation:string;distractors:string[];explanationStatus:'reviewed'|'pending';lawNote?:string;presentation?:import('./presentation').QuestionPresentation;}
 export interface StudyRun {id:string;mode:'study'|'review'|'mock'|'daily';ids:string[];index:number;answers:Record<string,number>;graded:Record<string,boolean>;createdAt:number;deadline?:number;finishedAt?:number;combo:number;wrongStreak:number;fastStreak:number;lockedUntil:number;visibleMs:Record<string,number>;seenBefore:string[];additional:boolean;}
 export interface WrongAnswerEntry {questionId:string;active:boolean;wrongCount:number;lastWrongAt:number;reviewedAt?:number;}
-export interface CharacterProgress {affinity:number;awards:Record<string,number>;daily:Record<string,number>;outfit:'default'|'history'|'english';}
+export interface CharacterProgress {affinity:number;awards:Record<string,number>;daily:Record<string,number>;outfit:'default'|'history'|'english';actor?:'siyeon'|'haerin';}
 export interface DailyQuest {date:string;newIds:string[];reviewIds:string[];}
 export interface Attempt {id:string;runId:string;questionId:string;answer:number|null;correct:boolean;mode:StudyRun['mode'];at:number;}
 export interface Settings {gentle:boolean;voice:boolean;reducedMotion:boolean;fastGuard:boolean;dailyNew:number;dailyReview:number;notifyTime:string;harshPush:boolean;}

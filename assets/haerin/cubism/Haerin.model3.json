@@ -1,0 +1,95 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "Haerin.moc3",
+    "Textures": [
+      "texture_00.png"
+    ],
+    "Expressions": [
+      {
+        "Name": "idle",
+        "File": "expressions/idle.exp3.json"
+      },
+      {
+        "Name": "question",
+        "File": "expressions/question.exp3.json"
+      },
+      {
+        "Name": "sigh",
+        "File": "expressions/sigh.exp3.json"
+      },
+      {
+        "Name": "contempt",
+        "File": "expressions/contempt.exp3.json"
+      },
+      {
+        "Name": "ignore",
+        "File": "expressions/ignore.exp3.json"
+      },
+      {
+        "Name": "correct",
+        "File": "expressions/correct.exp3.json"
+      },
+      {
+        "Name": "encourage",
+        "File": "expressions/encourage.exp3.json"
+      },
+      {
+        "Name": "blush",
+        "File": "expressions/blush.exp3.json"
+      }
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "motions/idle.motion3.json"
+        }
+      ],
+      "question": [
+        {
+          "File": "motions/question.motion3.json"
+        }
+      ],
+      "correct": [
+        {
+          "File": "motions/correct.motion3.json"
+        }
+      ],
+      "sigh": [
+        {
+          "File": "motions/sigh.motion3.json"
+        }
+      ],
+      "contempt": [
+        {
+          "File": "motions/contempt.motion3.json"
+        }
+      ],
+      "ignore": [
+        {
+          "File": "motions/ignore.motion3.json"
+        }
+      ],
+      "blush": [
+        {
+          "File": "motions/blush.motion3.json"
+        }
+      ],
+      "encourage": [
+        {
+          "File": "motions/encourage.motion3.json"
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    }
+  ]
+}

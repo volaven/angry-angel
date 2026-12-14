@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">합격하시든가</string>
+    <string name="pdf_page">%1$d / %2$d</string>
+    <style name="SiyeonTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#171e2c</item>
+        <item name="android:colorAccent">#772638</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

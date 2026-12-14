@@ -1,0 +1,93 @@
+{
+  "source": "Siyeon_vector.psd",
+  "poses": [
+    "idle",
+    "question",
+    "sigh",
+    "contempt",
+    "ignore",
+    "correct",
+    "encourage",
+    "blush",
+    "history-idle",
+    "history-blush",
+    "english-idle",
+    "english-blush"
+  ],
+  "parameters": [
+    {
+      "id": "ParamAngleZ",
+      "min": -30.0,
+      "max": 30.0,
+      "default": 0.0
+    },
+    {
+      "id": "ParamAngleY",
+      "min": -30.0,
+      "max": 30.0,
+      "default": 0.0
+    },
+    {
+      "id": "ParamBodyAngleZ",
+      "min": -10.0,
+      "max": 10.0,
+      "default": 0.0
+    },
+    {
+      "id": "ParamBreath",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "id": "ParamArm",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "id": "ParamEyeLOpen",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    {
+      "id": "ParamEyeROpen",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    {
+      "id": "ParamHairFront",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "id": "ParamPose",
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0
+    }
+  ],
+  "meshes": 49,
+  "rotationDeformers": 7,
+  "textureSizes": [
+    [
+      4096,
+      4096
+    ]
+  ],
+  "cmo3WithinOnePixel": [
+    49,
+    49
+  ],
+  "cmo3MaxVertexErrorPx": 0.0,
+  "moc3MaxVertexErrorPx": 0.0,
+  "maxRelativePremultipliedTextureError": 3.6713897290430855e-9,
+  "expressions": 12,
+  "motions": 8,
+  "validatedMotionSamples": 5656,
+  "reader": "Ayatsuri2D 8e2f6b12c3c6225f16f3dc6d6d40d7e59c490c25",
+  "officialEditorVerified": false
+}

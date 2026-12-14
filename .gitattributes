@@ -1,0 +1,8 @@
+# Keep the hashed artwork reproducible on Windows checkouts.
+assets/haerin/svg/*.svg text eol=lf
+assets/siyeon-live2d/svg/*.svg text eol=lf
+*.moc3 binary
+*.cmo3 binary
+*.psd binary
+*.wasm binary
+*.webp binary

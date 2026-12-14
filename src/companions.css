@@ -1,0 +1,39 @@
+/* Keep both partners one tap away without taking space from the question. */
+.companion-switch {display:flex;align-items:center;gap:10px}
+#app .companion-switch .companion {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-width:128px;min-height:58px;padding:5px 18px;font-size:21px;font-weight:750;
+  --button-corner:16px;
+}
+.companion-face {
+  display:block;position:relative;width:42px;height:42px;overflow:hidden;border-radius:50%;
+  border:1px solid #c9a96b;background:#e8dbc6;
+}
+.companion-face img {
+  width:255%;max-width:none;height:auto;position:absolute;left:50%;top:-14%;transform:translateX(-50%);
+}
+.companion[data-action="companion:haerin"] img {top:-25%;left:55%;width:275%}
+body[data-screen=wardrobe] #app .companions {
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.4vw,24px);
+}
+#app .companions .outfit {display:flex;flex-flow:column;align-items:center;justify-content:center;gap:4px;min-height:0;padding-bottom:20px}
+#app .companions .outfit[aria-pressed=true] {
+  --button-art:var(--skin-primary);color:#fff6df;background:#7d2540;
+}
+#app .companions .outfit[aria-pressed=true] :is(small,.card-status,b) {color:#fff6df}
+#app .companions .outfit :is(.card-status,small) {font-size:clamp(16px,1.65vw,22px);line-height:1.25}
+#app .companions .outfit .outfit-art {flex:1;min-height:0;height:auto;width:100%;position:relative}
+#app .companions .outfit img {position:absolute;inset:0;max-height:100%;object-fit:contain}
+@media (max-height:600px){
+  .entry-copy {gap:clamp(6px,calc(9dvh - 25px),13px)}
+  .entry-copy .hero-title {font-size:clamp(32px,min(4.8vw,11.6dvh),60px)}
+  #app .companion-switch .companion {min-width:108px;min-height:52px;font-size:18px;padding:4px 14px;gap:6px}
+  .companion-face {width:36px;height:36px}
+  #app .companions .outfit {padding:11px 6px 16px;gap:2px}
+  #app .companions .outfit b {font-size:21px}
+}
+@media (max-height:345px) {
+  body[data-screen=entry] main {padding-block:8px}
+  .entry-copy {gap:5px}
+  .entry-copy .entry-info {font-size:15px}
+}

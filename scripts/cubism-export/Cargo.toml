@@ -1,0 +1,15 @@
+[package]
+name = "siyeon-cubism-export"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ayatsuri-import = {path = "../../../.siyeon-ayatsuri/crates/import"}
+ayatsuri-format = {path = "../../../.siyeon-ayatsuri/crates/format"}
+ayatsuri-core = {path = "../../../.siyeon-ayatsuri/crates/core"}
+serde_json = "1"
+image = {version="0.25",default-features=false,features=["png"]}
+
+[profile.dev]
+debug = 0
